@@ -20,9 +20,45 @@
             <h1>Apache Guacamole 원격 접속</h1>
             <p class="summary">브라우저에서 Windows RDP와 Linux SSH에 접근할 수 있도록 원격 접속 게이트웨이를 구성했습니다.</p>
         </header>
-        <div class="sections">
-            <section><h2>접속 환경 구성</h2><p>Docker Compose 환경에서 Guacamole을 준비하고 PostgreSQL 초기화 스크립트를 생성했습니다. 로그인 화면 표시도 조정했습니다.</p></section>
-            <section><h2>Secubag에서의 역할</h2><p>중앙 인증을 거쳐 사용자가 권한을 가진 접속 대상에 접근하는 구조를 설계했습니다. SSO, 사용자별 권한 및 접속 기록의 전체 흐름은 별도 검증 범위입니다.</p></section>
+        <nav class="case-toc" aria-label="프로젝트 목차">
+            <a href="#context">구축 배경</a>
+            <a href="#architecture">아키텍처</a>
+            <a href="#implementation">구축 과정</a>
+            <a href="#decisions">설계 판단</a>
+            <a href="#outcomes">결과와 기대 효과</a>
+            <a href="#next">남은 작업과 확장</a>
+        </nav>
+        <div class="sections case-sections">
+            <section class="case-section" id="context">
+                <h2>구축 배경</h2>
+                <p>Windows RDP와 Linux SSH가 담당자의 개별 클라이언트와 접속 환경에 좌우되는 문제를 줄이고, 원격 접속 대상을 웹에서 권한별로 제공하려 했습니다.</p>
+            </section>
+            <section class="case-section" id="architecture">
+                <h2>아키텍처</h2>
+                <ol class="case-flow" aria-label="구성 및 처리 흐름">
+                    <li>브라우저 → 웹 진입점</li>
+                    <li>Guacamole · 사용자와 연결 권한 확인</li>
+                    <li>guacd → Windows RDP / Linux SSH</li>
+                </ol>
+            </section>
+            <section class="case-section" id="implementation">
+                <h2>구축 과정</h2>
+                <p>Guacamole 웹 애플리케이션과 guacd가 웹 요청과 원격 프로토콜을 나눠 처리하고 PostgreSQL이 연결·권한 데이터를 제공하는 구조를 잡았습니다. PostgreSQL 초기화 스크립트를 생성했고 로그인 화면 표시를 조정했습니다.</p>
+                <h3>검증할 접속 흐름</h3>
+                <p>웹 로그인, 연결 목록, 실제 세션이 차례로 성공해야 합니다. 계획된 검증에는 권한 없는 연결의 목록 노출 여부와 허용된 연결의 로그인, 파일 이동, 세션 종료 기록이 포함됩니다.</p>
+            </section>
+            <section class="case-section" id="decisions">
+                <h2>설계 판단</h2>
+                <p>IAM 기록에서는 Authentik OIDC 인증 확장과 PostgreSQL 확장을 함께 사용하는 구성을 설명합니다. 동일한 사용자라도 인증과 연결 권한은 별개입니다. 로그인 화면의 노출 여부만으로 직접 인증 경로가 통제된다는 결론을 내릴 수 없습니다.</p>
+            </section>
+            <section class="case-section" id="outcomes">
+                <h2>결과와 기대 효과</h2>
+                <p>DB 초기화 스크립트 생성과 로그인 화면 조정 기록이 있습니다. 브라우저에서 접속 절차를 일관되게 제공하는 것이 기대 효과입니다. 전체 사용자·연결 유형에 대한 파일 전송, 세션 기록과 권한 검증 결과는 확보되지 않았습니다.</p>
+            </section>
+            <section class="case-section" id="next">
+                <h2>남은 작업과 확장</h2>
+                <p>대표 RDP·SSH 연결과 허용·거부 사례, 세션 회수 및 비상 관리자 복구를 확인합니다. 이 검증을 바탕으로 연결 그룹과 운영 감사 범위를 단계적으로 확대할 수 있습니다.</p>
+            </section>
         </div>
         <nav class="related" aria-label="관련 사례"><a href="secubag.html">← Secubag 통합 아키텍처</a></nav>
     </main>

@@ -20,9 +20,43 @@
             <h1>Wazuh 보안 이벤트 수집</h1>
             <p class="summary">엔드포인트 보안 상태와 운영체제 이벤트를 수집하는 환경을 테스트했습니다.</p>
         </header>
-        <div class="sections">
-            <section><h2>테스트 경험</h2><p>Ubuntu 환경에서 Wazuh를 테스트했고 CentOS와 Windows Server를 추가 점검 대상으로 다뤘습니다. 엔드포인트의 보안 상태와 이벤트를 확인하는 도구로 검토했습니다.</p></section>
-            <section><h2>Secubag-core에서의 역할</h2><p>점검 빈도와 자원 사용량을 고려해 필요할 때 가동하는 선택 구성으로 배치했습니다. Docker 통합 배포와 운영 수집 범위는 추가 검증 항목입니다.</p></section>
+        <nav class="case-toc" aria-label="프로젝트 목차">
+            <a href="#context">구축 배경</a>
+            <a href="#architecture">아키텍처</a>
+            <a href="#implementation">구축 과정</a>
+            <a href="#decisions">설계 판단</a>
+            <a href="#outcomes">결과와 기대 효과</a>
+            <a href="#next">남은 작업과 확장</a>
+        </nav>
+        <div class="sections case-sections">
+            <section class="case-section" id="context">
+                <h2>구축 배경</h2>
+                <p>가용성이 정상이어도 운영체제나 엔드포인트에서 보안상 확인할 이벤트는 발생할 수 있습니다. 인프라 모니터링이 제공하는 상태 지표를 보안 이벤트 관점에서 보완하려 했습니다.</p>
+            </section>
+            <section class="case-section" id="architecture">
+                <h2>아키텍처</h2>
+                <ol class="case-flow" aria-label="구성 및 처리 흐름">
+                    <li>Windows·Linux 엔드포인트</li>
+                    <li>Wazuh Agent → Manager</li>
+                    <li>색인·대시보드 · 검색과 확인</li>
+                </ol>
+            </section>
+            <section class="case-section" id="implementation">
+                <h2>구축 과정</h2>
+                <p>Ubuntu에서 Wazuh 테스트를 진행하고 CentOS와 Windows Server를 추가 대상으로 다뤘습니다. Agent가 수집한 정보를 Manager에서 처리하고 검색·조회 계층에서 확인하는 구성을 검토했습니다.</p>
+            </section>
+            <section class="case-section" id="decisions">
+                <h2>설계 판단</h2>
+                <p>점검 수요가 간헐적인 상황에서 상시 운영의 자원 사용량과 온디맨드 운영 시 수집 공백을 함께 고려했습니다. Secubag에서는 선택 구성으로 두고 필요한 시점에 점검하는 방향을 잡았습니다.</p>
+            </section>
+            <section class="case-section" id="outcomes">
+                <h2>결과와 기대 효과</h2>
+                <p>테스트 환경과 대상 OS를 확보했습니다. 기대 효과는 엔드포인트별 보안 상태 확인과 점검 근거 확보입니다. 상시 수집 범위, 실제 탐지율과 통합 Docker 배포는 추가 검증 대상입니다.</p>
+            </section>
+            <section class="case-section" id="next">
+                <h2>남은 작업과 확장</h2>
+                <p>대표 엔드포인트에서 테스트 이벤트가 수집·색인·조회까지 전달되는지 확인합니다. 상시 감시가 필요한 자산군을 별도로 정하면 중요도에 따라 수집 범위와 보존 기간을 확대할 수 있습니다.</p>
+            </section>
         </div>
         <nav class="related" aria-label="관련 사례"><ul><li><a href="secubag.html">Secubag 통합 아키텍처</a></li><li><a href="openvas.html">OpenVAS·GVM 취약점 점검</a></li></ul></nav>
     </main>

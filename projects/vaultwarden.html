@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ko">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="시스템 계정을 한 곳에서 관리하기 위한 자체 호스팅 계정 금고입니다.">
+    <title>Vaultwarden 계정 금고 | 조성지</title>
+    <link rel="stylesheet" href="portfolio.css">
+</head>
+<body>
+    <header class="site-header">
+        <nav class="wrap" aria-label="프로필">
+            <a href="../index.html">조성지</a>
+            <a href="../index.html#portfolio">← 포트폴리오</a>
+        </nav>
+    </header>
+    <main class="wrap">
+        <header class="hero">
+            <p class="status">기존 운영 기반</p>
+            <h1>Vaultwarden 계정 금고</h1>
+            <p class="summary">시스템 계정을 한 곳에서 관리하기 위한 자체 호스팅 계정 금고입니다.</p>
+        </header>
+        <div class="sections">
+            <section><h2>구축</h2><p>클라우드 환경에 Docker Compose로 Vaultwarden을 구성했습니다. 기존 금고 데이터를 유지하면서 다른 서비스의 배포와 저장소를 분리하는 구조로 확장했습니다.</p></section>
+            <section><h2>운영 설계</h2><p>공유 범위와 권한을 역할별로 관리하고, 금고 데이터와 설정을 독립적으로 백업·복구하는 방향을 마련했습니다. 장비 비밀번호의 자동 변경은 별도 검토 과제입니다.</p></section>
+        </div>
+        <nav class="related" aria-label="관련 사례"><a href="secubag.html">← Secubag 통합 아키텍처</a></nav>
+    </main>
+</body>
+</html>

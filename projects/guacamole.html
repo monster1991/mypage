@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ko">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="브라우저에서 Windows RDP와 Linux SSH에 접근할 수 있도록 원격 접속 게이트웨이를 구성했습니다.">
+    <title>Apache Guacamole 원격 접속 | 조성지</title>
+    <link rel="stylesheet" href="portfolio.css">
+</head>
+<body>
+    <header class="site-header">
+        <nav class="wrap" aria-label="프로필">
+            <a href="../index.html">조성지</a>
+            <a href="../index.html#portfolio">← 포트폴리오</a>
+        </nav>
+    </header>
+    <main class="wrap">
+        <header class="hero">
+            <p class="status">초기 구성</p>
+            <h1>Apache Guacamole 원격 접속</h1>
+            <p class="summary">브라우저에서 Windows RDP와 Linux SSH에 접근할 수 있도록 원격 접속 게이트웨이를 구성했습니다.</p>
+        </header>
+        <div class="sections">
+            <section><h2>접속 환경 구성</h2><p>Docker Compose 환경에서 Guacamole을 준비하고 PostgreSQL 초기화 스크립트를 생성했습니다. 로그인 화면 표시도 조정했습니다.</p></section>
+            <section><h2>Secubag에서의 역할</h2><p>중앙 인증을 거쳐 사용자가 권한을 가진 접속 대상에 접근하는 구조를 설계했습니다. SSO, 사용자별 권한 및 접속 기록의 전체 흐름은 별도 검증 범위입니다.</p></section>
+        </div>
+        <nav class="related" aria-label="관련 사례"><a href="secubag.html">← Secubag 통합 아키텍처</a></nav>
+    </main>
+</body>
+</html>

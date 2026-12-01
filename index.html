@@ -105,16 +105,41 @@ body {
     border: 1px solid rgba(255,255,255,0.05);
 }
 
+.portfolio-summary {
+    color: #c3cee0;
+    display: block;
+    font-size: 13px;
+    margin-top: 4px;
+}
+
+.portfolio.featured {
+    border-color: #657bc4;
+    background: rgba(82, 101, 178, 0.22);
+}
+
+.link:focus-visible {
+    outline: 2px solid #a5baff;
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .fade, .link {
+        transition: none !important;
+        transform: none !important;
+    }
+}
+
 /* 애니메이션 */
 .fade {
-    opacity: 0;
-    transform: translateY(20px);
+    opacity: 1;
     transition: all 0.8s ease;
 }
 
-.fade.show {
-    opacity: 1;
-    transform: translateY(0);
+@media (prefers-reduced-motion: no-preference) {
+    .motion .fade:not(.show):not(:focus-within) {
+        opacity: 0;
+        transform: translateY(20px);
+    }
 }
 </style>
 </head>
@@ -164,21 +189,29 @@ body {
     </div>
 
     <!-- PORTFOLIO -->
-    <div class="section fade">
-        <div class="section-title">PORTFOLIO</div>
-    
+    <section class="section fade" id="portfolio" aria-labelledby="portfolio-title">
+        <div class="section-title" id="portfolio-title">PORTFOLIO</div>
+        <a class="portfolio link featured" href="projects/secubag.html">
+            <strong>Secubag 통합 인프라·보안 플랫폼</strong>
+            <span class="portfolio-summary">설계 및 단계별 구축</span>
+        </a>
         <a class="portfolio link" href="projects/zabbix.html">
-            ✔ Zabbix 모니터링 시스템 구축
+            <strong>Zabbix 통합 모니터링</strong>
+            <span class="portfolio-summary">운영 경험</span>
         </a>
-    
         <a class="portfolio link" href="projects/wazuh.html">
-            ✔ Wazuh + OpenVAS 연동
+            <strong>Wazuh·OpenVAS 보안 점검</strong>
+            <span class="portfolio-summary">테스트 및 통합 설계</span>
         </a>
-    
         <a class="portfolio link" href="projects/fortigate.html">
-            ✔ Fortigate 대규모 운영
+            <strong>FortiGate 방화벽 운영</strong>
+            <span class="portfolio-summary">운영 및 교체 이력</span>
         </a>
-    </div>
+        <a class="portfolio link" href="projects/samba.html">
+            <strong>Samba 파일 서버 마이그레이션</strong>
+            <span class="portfolio-summary">마이그레이션 완료</span>
+        </a>
+    </section>
 
 </div>
 
@@ -193,15 +226,18 @@ document.getElementById('visitorCount').innerText = count;
 /* 애니메이션 (스크롤 등장) */
 const elements = document.querySelectorAll('.fade');
 
-const observer = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            entry.target.classList.add('show');
-        }
+if ('IntersectionObserver' in window) {
+    document.documentElement.classList.add('motion');
+    const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('show');
+                observer.unobserve(entry.target);
+            }
+        });
     });
-});
-
-elements.forEach(el => observer.observe(el));
+    elements.forEach(el => observer.observe(el));
+}
 </script>
 
 </body>

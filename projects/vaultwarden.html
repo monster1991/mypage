@@ -20,9 +20,43 @@
             <h1>Vaultwarden 계정 금고</h1>
             <p class="summary">시스템 계정을 한 곳에서 관리하기 위한 자체 호스팅 계정 금고입니다.</p>
         </header>
-        <div class="sections">
-            <section><h2>구축</h2><p>클라우드 환경에 Docker Compose로 Vaultwarden을 구성했습니다. 기존 금고 데이터를 유지하면서 다른 서비스의 배포와 저장소를 분리하는 구조로 확장했습니다.</p></section>
-            <section><h2>운영 설계</h2><p>공유 범위와 권한을 역할별로 관리하고, 금고 데이터와 설정을 독립적으로 백업·복구하는 방향을 마련했습니다. 장비 비밀번호의 자동 변경은 별도 검토 과제입니다.</p></section>
+        <nav class="case-toc" aria-label="프로젝트 목차">
+            <a href="#context">구축 배경</a>
+            <a href="#architecture">아키텍처</a>
+            <a href="#implementation">구축 과정</a>
+            <a href="#decisions">설계 판단</a>
+            <a href="#outcomes">결과와 기대 효과</a>
+            <a href="#next">남은 작업과 확장</a>
+        </nav>
+        <div class="sections case-sections">
+            <section class="case-section" id="context">
+                <h2>구축 배경</h2>
+                <p>서버와 장비의 운영 계정을 여러 담당자가 일관된 기준으로 보관·공유할 저장소가 필요했습니다. 직원 로그인과 시스템 자격증명 보관은 별개의 책임으로 두었습니다.</p>
+            </section>
+            <section class="case-section" id="architecture">
+                <h2>아키텍처</h2>
+                <ol class="case-flow" aria-label="구성 및 처리 흐름">
+                    <li>운영 담당자</li>
+                    <li>Vaultwarden · 금고와 공유 권한</li>
+                    <li>서비스 데이터 · 별도 백업·복구 설계</li>
+                </ol>
+            </section>
+            <section class="case-section" id="implementation">
+                <h2>구축 과정</h2>
+                <p>클라우드 Ubuntu에 Docker Compose로 Vaultwarden을 운영하고 데이터와 배포 설정을 서비스 단위로 관리했습니다. 후속 서비스가 추가될 때도 기존 금고 데이터를 그대로 사용하는 방향을 선택했습니다.</p>
+            </section>
+            <section class="case-section" id="decisions">
+                <h2>설계 판단</h2>
+                <p>공유 범위는 역할과 컬렉션 단위로 관리하는 쪽을 검토했습니다. 별도 백업과 복구가 필요하며, 인증을 SSO와 연동하더라도 금고 잠금 해제, 클라이언트 호환성 및 계정 복구는 따로 검증해야 합니다.</p>
+            </section>
+            <section class="case-section" id="outcomes">
+                <h2>결과와 기대 효과</h2>
+                <p>기존 계정 금고 서비스와 데이터 저장 구조를 확인했습니다. 기대 효과는 계정 정보의 관리 지점과 공유 범위를 명확히 하는 것입니다. 암호 변경의 자동 적용이나 정량적 운영 시간 절감은 확인된 결과가 없습니다.</p>
+            </section>
+            <section class="case-section" id="next">
+                <h2>남은 작업과 확장</h2>
+                <p>복구 시험과 사용자·컬렉션 권한 점검을 우선합니다. 장비별 비밀번호 변경을 연계한다면 변경 실패 복구, 금고 동기화와 해당 계정을 사용하는 백업 서비스의 자격증명 갱신까지 함께 검증할 수 있습니다.</p>
+            </section>
         </div>
         <nav class="related" aria-label="관련 사례"><a href="secubag.html">← Secubag 통합 아키텍처</a></nav>
     </main>

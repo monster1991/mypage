@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ko">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="여러 운영 도구의 로그인과 사용자 권한을 중앙에서 관리하는 인증 계층입니다.">
+    <title>Authentik 중앙 인증 | 조성지</title>
+    <link rel="stylesheet" href="portfolio.css">
+</head>
+<body>
+    <header class="site-header">
+        <nav class="wrap" aria-label="프로필">
+            <a href="../index.html">조성지</a>
+            <a href="../index.html#portfolio">← 포트폴리오</a>
+        </nav>
+    </header>
+    <main class="wrap">
+        <header class="hero">
+            <p class="status">초기 구성 및 연동 검증 단계</p>
+            <h1>Authentik 중앙 인증</h1>
+            <p class="summary">여러 운영 도구의 로그인과 사용자 권한을 중앙에서 관리하는 인증 계층입니다.</p>
+        </header>
+        <div class="sections">
+            <section><h2>초기 구성</h2><p>Docker Compose 환경에서 Authentik 서버를 시작하고 초기 관리자 로그인과 권한을 확인했습니다. 사용자 그룹은 직무에 고정하지 않고 접근 역할에 맞춰 확장할 수 있도록 설계했습니다.</p></section>
+            <section><h2>SSO와 2차 인증</h2><p>목표 구조에서는 Authentik이 SSO와 필수 2차 인증을 담당합니다. Guacamole 연동과 MFA 적용·복구는 별도 검증 항목입니다.</p></section>
+        </div>
+        <nav class="related" aria-label="관련 사례"><a href="secubag.html">← Secubag 통합 아키텍처</a></nav>
+    </main>
+</body>
+</html>

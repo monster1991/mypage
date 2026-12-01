@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ko">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="중앙 인증과 접근 제어, 모니터링과 로그 수집, 운영 자동화를 하나의 구조로 설계한 인프라·보안 플랫폼입니다.">
+    <title>Secubag 통합 인프라·보안 아키텍처 | 조성지</title>
+    <link rel="stylesheet" href="portfolio.css">
+</head>
+<body>
+    <header class="site-header">
+        <nav class="wrap" aria-label="프로필">
+            <a href="../index.html">조성지</a>
+            <a href="../index.html#portfolio">← 포트폴리오</a>
+        </nav>
+    </header>
+    <main class="wrap">
+        <header class="hero">
+            <p class="status">목표 아키텍처 · 단계별 구축</p>
+            <h1>Secubag 통합 인프라·보안 아키텍처</h1>
+            <p class="summary">중앙 인증과 접근 제어, 모니터링과 로그 수집, 운영 자동화를 하나의 구조로 설계한 인프라·보안 플랫폼입니다.</p>
+        </header>
+        <div class="sections">
+            <section aria-labelledby="architecture">
+                <h2 id="architecture">목표 아키텍처</h2>
+                <div class="architecture-entry">
+                    <strong>운영 사용자 → <a href="authentik.html">Authentik</a></strong>
+                    <p>SSO와 필수 2차 인증을 거쳐 권한이 있는 운영 영역에 접근하는 구조입니다.</p>
+                </div>
+                <div class="architecture-grid">
+                    <div class="architecture-layer">
+                        <h3>Secubag-core</h3>
+                        <p>계정 관리와 원격 접속</p>
+                        <ul>
+                            <li><a href="guacamole.html">Apache Guacamole</a> · RDP·SSH 접속</li>
+                            <li><a href="vaultwarden.html">Vaultwarden</a> · 시스템 계정 금고</li>
+                            <li><a href="wazuh.html">Wazuh</a> · 보안 이벤트 수집 <small>선택</small></li>
+                            <li><a href="openvas.html">OpenVAS</a> · 취약점 점검 <small>선택</small></li>
+                        </ul>
+                    </div>
+                    <div class="architecture-layer">
+                        <h3>Secubag-monitor</h3>
+                        <p>상태 감시와 로그 분석</p>
+                        <ul>
+                            <li><a href="zabbix.html">Zabbix</a> · 가용성·성능 감시</li>
+                            <li><a href="graylog.html">Graylog</a> · Syslog 수집·분석</li>
+                            <li>SIEM · 이벤트 상관 분석 <small>계획</small></li>
+                            <li>SOAR · 대응 절차 자동화 <small>계획</small></li>
+                        </ul>
+                    </div>
+                    <div class="architecture-layer">
+                        <h3>Secubag-command</h3>
+                        <p>운영 자동화 <small>설계안</small></p>
+                        <ul>
+                            <li><a href="ansible.html">Ansible</a> · 설정 변경·점검</li>
+                            <li><a href="terraform.html">Terraform</a> · 인프라 프로비저닝</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="architecture-entry">
+                    <strong>관리 대상 인프라</strong>
+                    <p><a href="fortigate.html">FortiGate</a> 방화벽, Windows·Linux 서버, NAS, 클라우드와 네트워크 장비</p>
+                </div>
+            </section>
+            <section>
+                <h2>데이터와 작업의 흐름</h2>
+                <ul class="flow-list">
+                    <li><strong>인증·접속</strong> · 운영 사용자 → Authentik → 권한이 있는 운영 도구. Guacamole을 통해 원격 접속 대상에 연결하는 설계입니다.</li>
+                    <li><strong>모니터링</strong> · 관리 대상 → SNMP·Agent → Zabbix. 상태와 성능 지표를 수집합니다.</li>
+                    <li><strong>로그</strong> · 방화벽 등 로그 발생 장비 → Syslog → Graylog. 수집한 이벤트의 통합 분석과 대응에 SIEM·SOAR를 연계할 계획입니다.</li>
+                    <li><strong>자동화</strong> · 운영 영역에서 요청한 작업을 Secubag-command가 받아 관리 대상에 실행하는 구상입니다.</li>
+                </ul>
+            </section>
+            <section><h2>구축 경험과 설계 결정</h2><p>기존 Vaultwarden을 유지하면서 Ubuntu와 Docker Compose를 기반으로 Authentik 및 Guacamole 초기 구성을 진행했습니다. 서비스별 설정과 데이터 저장소를 분리해 변경과 백업 범위를 관리할 수 있도록 설계했습니다. Zabbix 컨테이너 지표 수집도 테스트했으며, 전체 SSO·2차 인증 검증, 보안 점검 통합, SIEM·SOAR 및 운영 자동화는 후속 범위입니다.</p></section>
+        </div>
+    </main>
+</body>
+</html>

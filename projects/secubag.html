@@ -3,8 +3,8 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="계정 금고, 중앙 인증, 원격 접속을 하나의 운영 환경으로 묶기 위해 설계하고 단계적으로 구축했습니다.">
-    <title>Secubag 통합 인프라·보안 플랫폼 | 조성지</title>
+    <meta name="description" content="중앙 인증과 접근 제어, 모니터링과 로그 수집, 운영 자동화를 하나의 구조로 설계한 인프라·보안 플랫폼입니다.">
+    <title>Secubag 통합 인프라·보안 아키텍처 | 조성지</title>
     <link rel="stylesheet" href="portfolio.css">
 </head>
 <body>
@@ -16,40 +16,63 @@
     </header>
     <main class="wrap">
         <header class="hero">
-            <p class="status">설계 및 단계별 구축</p>
-            <h1>Secubag 통합 인프라·보안 플랫폼</h1>
-            <p class="summary">계정 금고, 중앙 인증, 원격 접속을 하나의 운영 환경으로 묶기 위해 설계하고 단계적으로 구축했습니다.</p>
-            <ul class="tags" aria-label="사용 기술">
-                <li>Docker Compose</li>
-                <li>Vaultwarden</li>
-                <li>Authentik</li>
-                <li>Apache Guacamole</li>
-                <li>Nginx</li>
-            </ul>
+            <p class="status">목표 아키텍처 · 단계별 구축</p>
+            <h1>Secubag 통합 인프라·보안 아키텍처</h1>
+            <p class="summary">중앙 인증과 접근 제어, 모니터링과 로그 수집, 운영 자동화를 하나의 구조로 설계한 인프라·보안 플랫폼입니다.</p>
         </header>
         <div class="sections">
-            <section>
-                <h2>기존 계정 금고에서 출발</h2>
-                <p>Vaultwarden 중심의 계정 관리 환경을 바탕으로 중앙 인증과 브라우저 기반 원격 접속을 추가하는 구조를 설계했습니다. 운영 비용과 유지보수 부담을 고려해 기존 클라우드 자원을 활용하고, 서비스별 Compose 프로젝트와 데이터 저장소를 분리했습니다.</p>
+            <section aria-labelledby="architecture">
+                <h2 id="architecture">목표 아키텍처</h2>
+                <div class="architecture-entry">
+                    <strong>운영 사용자 → <a href="authentik.html">Authentik</a></strong>
+                    <p>SSO와 필수 2차 인증을 거쳐 권한이 있는 운영 영역에 접근하는 구조입니다.</p>
+                </div>
+                <div class="architecture-grid">
+                    <div class="architecture-layer">
+                        <h3>Secubag-core</h3>
+                        <p>계정 관리와 원격 접속</p>
+                        <ul>
+                            <li><a href="guacamole.html">Apache Guacamole</a> · RDP·SSH 접속</li>
+                            <li><a href="vaultwarden.html">Vaultwarden</a> · 시스템 계정 금고</li>
+                            <li><a href="wazuh.html">Wazuh</a> · 보안 이벤트 수집 <small>선택</small></li>
+                            <li><a href="openvas.html">OpenVAS</a> · 취약점 점검 <small>선택</small></li>
+                        </ul>
+                    </div>
+                    <div class="architecture-layer">
+                        <h3>Secubag-monitor</h3>
+                        <p>상태 감시와 로그 분석</p>
+                        <ul>
+                            <li><a href="zabbix.html">Zabbix</a> · 가용성·성능 감시</li>
+                            <li><a href="graylog.html">Graylog</a> · Syslog 수집·분석</li>
+                            <li>SIEM · 이벤트 상관 분석 <small>계획</small></li>
+                            <li>SOAR · 대응 절차 자동화 <small>계획</small></li>
+                        </ul>
+                    </div>
+                    <div class="architecture-layer">
+                        <h3>Secubag-command</h3>
+                        <p>운영 자동화 <small>설계안</small></p>
+                        <ul>
+                            <li><a href="ansible.html">Ansible</a> · 설정 변경·점검</li>
+                            <li><a href="terraform.html">Terraform</a> · 인프라 프로비저닝</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="architecture-entry">
+                    <strong>관리 대상 인프라</strong>
+                    <p><a href="fortigate.html">FortiGate</a> 방화벽, Windows·Linux 서버, NAS, 클라우드와 네트워크 장비</p>
+                </div>
             </section>
             <section>
-                <h2>인증과 원격 접속의 역할 분리</h2>
-                <p>Authentik은 중앙 인증, Guacamole은 RDP·SSH 접속, Nginx는 웹 진입점을 담당하도록 설계했습니다. Authentik 초기 관리자 구성을 진행하고, Guacamole의 PostgreSQL 초기화와 로그인 화면 조정을 작업했습니다.</p>
+                <h2>데이터와 작업의 흐름</h2>
+                <ul class="flow-list">
+                    <li><strong>인증·접속</strong> · 운영 사용자 → Authentik → 권한이 있는 운영 도구. Guacamole을 통해 원격 접속 대상에 연결하는 설계입니다.</li>
+                    <li><strong>모니터링</strong> · 관리 대상 → SNMP·Agent → Zabbix. 상태와 성능 지표를 수집합니다.</li>
+                    <li><strong>로그</strong> · 방화벽 등 로그 발생 장비 → Syslog → Graylog. 수집한 이벤트의 통합 분석과 대응에 SIEM·SOAR를 연계할 계획입니다.</li>
+                    <li><strong>자동화</strong> · 운영 영역에서 요청한 작업을 Secubag-command가 받아 관리 대상에 실행하는 구상입니다.</li>
+                </ul>
             </section>
-            <section>
-                <h2>구축 기록과 통합 과제</h2>
-                <p>Docker 컨테이너 지표는 Zabbix Agent 2 템플릿을 적용해 수집했습니다. 중앙 인증과 게이트웨이의 SSO 및 MFA, 보안 점검 도구의 통합 운영은 별도 검증이 필요한 단계입니다.</p>
-            </section>
+            <section><h2>구축 경험과 설계 결정</h2><p>기존 Vaultwarden을 유지하면서 Ubuntu와 Docker Compose를 기반으로 Authentik 및 Guacamole 초기 구성을 진행했습니다. 서비스별 설정과 데이터 저장소를 분리해 변경과 백업 범위를 관리할 수 있도록 설계했습니다. Zabbix 컨테이너 지표 수집도 테스트했으며, 전체 SSO·2차 인증 검증, 보안 점검 통합, SIEM·SOAR 및 운영 자동화는 후속 범위입니다.</p></section>
         </div>
-        <nav class="related" aria-labelledby="related-title">
-            <h2 id="related-title">다른 프로젝트</h2>
-            <ul>
-                <li><a href="zabbix.html">Zabbix 통합 모니터링</a></li>
-                <li><a href="wazuh.html">Wazuh·OpenVAS 보안 점검</a></li>
-                <li><a href="fortigate.html">FortiGate 방화벽 운영</a></li>
-                <li><a href="samba.html">Samba 파일 서버 마이그레이션</a></li>
-            </ul>
-        </nav>
     </main>
 </body>
 </html>

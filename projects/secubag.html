@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ko">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="계정 금고, 중앙 인증, 원격 접속을 하나의 운영 환경으로 묶기 위해 설계하고 단계적으로 구축했습니다.">
+    <title>Secubag 통합 인프라·보안 플랫폼 | 조성지</title>
+    <link rel="stylesheet" href="portfolio.css">
+</head>
+<body>
+    <header class="site-header">
+        <nav class="wrap" aria-label="프로필">
+            <a href="../index.html">조성지</a>
+            <a href="../index.html#portfolio">← 포트폴리오</a>
+        </nav>
+    </header>
+    <main class="wrap">
+        <header class="hero">
+            <p class="status">설계 및 단계별 구축</p>
+            <h1>Secubag 통합 인프라·보안 플랫폼</h1>
+            <p class="summary">계정 금고, 중앙 인증, 원격 접속을 하나의 운영 환경으로 묶기 위해 설계하고 단계적으로 구축했습니다.</p>
+            <ul class="tags" aria-label="사용 기술">
+                <li>Docker Compose</li>
+                <li>Vaultwarden</li>
+                <li>Authentik</li>
+                <li>Apache Guacamole</li>
+                <li>Nginx</li>
+            </ul>
+        </header>
+        <div class="sections">
+            <section>
+                <h2>기존 계정 금고에서 출발</h2>
+                <p>Vaultwarden 중심의 계정 관리 환경을 바탕으로 중앙 인증과 브라우저 기반 원격 접속을 추가하는 구조를 설계했습니다. 운영 비용과 유지보수 부담을 고려해 기존 클라우드 자원을 활용하고, 서비스별 Compose 프로젝트와 데이터 저장소를 분리했습니다.</p>
+            </section>
+            <section>
+                <h2>인증과 원격 접속의 역할 분리</h2>
+                <p>Authentik은 중앙 인증, Guacamole은 RDP·SSH 접속, Nginx는 웹 진입점을 담당하도록 설계했습니다. Authentik 초기 관리자 구성을 진행하고, Guacamole의 PostgreSQL 초기화와 로그인 화면 조정을 작업했습니다.</p>
+            </section>
+            <section>
+                <h2>구축 기록과 통합 과제</h2>
+                <p>Docker 컨테이너 지표는 Zabbix Agent 2 템플릿을 적용해 수집했습니다. 중앙 인증과 게이트웨이의 SSO 및 MFA, 보안 점검 도구의 통합 운영은 별도 검증이 필요한 단계입니다.</p>
+            </section>
+        </div>
+        <nav class="related" aria-labelledby="related-title">
+            <h2 id="related-title">다른 프로젝트</h2>
+            <ul>
+                <li><a href="zabbix.html">Zabbix 통합 모니터링</a></li>
+                <li><a href="wazuh.html">Wazuh·OpenVAS 보안 점검</a></li>
+                <li><a href="fortigate.html">FortiGate 방화벽 운영</a></li>
+                <li><a href="samba.html">Samba 파일 서버 마이그레이션</a></li>
+            </ul>
+        </nav>
+    </main>
+</body>
+</html>

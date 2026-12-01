@@ -26,14 +26,48 @@
                 <li>Linux</li>
             </ul>
         </header>
-        <div class="sections">
-            <section>
-                <h2>전환 범위</h2>
-                <p>운영체제 전환과 함께 기존 파일 공유 서비스가 사용하던 설정, 사용자 인증 정보, Linux 사용자·그룹 정보를 이전 대상으로 다뤘습니다.</p>
+        <dl class="case-metrics" aria-label="프로젝트 핵심 사실">
+            <div><dt>기존 파일 서버 환경</dt><dd>CentOS 7.8</dd></div>
+            <div><dt>실제 이전 대상 환경</dt><dd>Ubuntu 22.04</dd></div>
+        </dl>
+        <nav class="case-toc" aria-label="프로젝트 목차">
+            <a href="#context">구축 배경</a>
+            <a href="#architecture">아키텍처</a>
+            <a href="#implementation">구축 과정</a>
+            <a href="#decisions">설계 판단</a>
+            <a href="#outcomes">결과와 기대 효과</a>
+            <a href="#next">남은 작업과 확장</a>
+        </nav>
+        <div class="sections case-sections">
+            <section class="case-section" id="context">
+                <h2>구축 배경</h2>
+                <p>기존 CentOS 기반 파일 공유 서비스를 Ubuntu로 이전하면서 사용자와 애플리케이션이 기대하는 공유 접근과 인증 정보를 함께 보존해야 했습니다.</p>
             </section>
-            <section>
-                <h2>이전 결과</h2>
-                <p>CentOS 기반 Samba 서비스를 Ubuntu 22.04로 마이그레이션했습니다. 이번 작업을 통해 Linux 배포판 간 파일 공유 서비스와 계정 환경을 함께 이전했습니다.</p>
+            <section class="case-section" id="architecture">
+                <h2>아키텍처</h2>
+                <ol class="case-flow" aria-label="구성 및 처리 흐름">
+                    <li>CentOS 7.8 · Samba</li>
+                    <li>공유 설정 · 인증 데이터 · 사용자 및 그룹 이전</li>
+                    <li>Ubuntu 22.04 · Samba</li>
+                </ol>
+            </section>
+            <section class="case-section" id="implementation">
+                <h2>구축 과정</h2>
+                <p>CentOS 7.8에서 Ubuntu 22.04로 서비스를 이전하면서 Samba 공유 설정, 사용자 인증 데이터, 시스템 사용자와 그룹 정보를 옮겼습니다. 공유 접근에 영향을 주는 설정과 계정 정보를 이전 범위에 포함했습니다.</p>
+                <h3>전환 후 확인 범위</h3>
+                <p>관리자 계정으로 접속이 되는지만 보면 사용자·그룹 매핑 문제를 놓칠 수 있습니다. 대표 사용자로 기존 공유 접근과 권한 차이를 확인하는 기준을 다음 유지보수에도 적용할 수 있습니다.</p>
+            </section>
+            <section class="case-section" id="decisions">
+                <h2>설계 판단</h2>
+                <p>공유 정의와 인증 데이터뿐 아니라 운영체제의 사용자·그룹 식별 관계도 접근에 영향을 줍니다. 이 관계를 함께 옮기는 게 중요한 판단이었고, 세부 데이터 복사와 권한 대조 절차는 현재 기록에 남아 있지 않습니다.</p>
+            </section>
+            <section class="case-section" id="outcomes">
+                <h2>결과와 기대 효과</h2>
+                <p>Ubuntu 22.04로의 전환을 완료한 기록이 있습니다. 사용자 관점에서는 기존 접근 환경의 연속성을 기대했습니다. 전환 중단 시간과 공유별 검증 결과는 확인되지 않았습니다.</p>
+            </section>
+            <section class="case-section" id="next">
+                <h2>남은 작업과 확장</h2>
+                <p>대표 사용자와 그룹으로 읽기·쓰기 권한을 재확인하고, 백업에서 구성과 인증 데이터를 복원할 수 있는지 점검할 수 있습니다. 후속 Ubuntu 업그레이드에도 같은 검증 기준을 적용할 수 있습니다.</p>
             </section>
         </div>
         <nav class="related" aria-labelledby="related-title">

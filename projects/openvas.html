@@ -20,9 +20,44 @@
             <h1>OpenVAS·GVM 취약점 점검</h1>
             <p class="summary">내부 인프라의 취약점을 필요할 때 점검하는 도구를 검토했습니다.</p>
         </header>
-        <div class="sections">
-            <section><h2>점검 환경</h2><p>내부망을 점검 대상으로 설정하고 GVM 구성 요소를 Docker로 운영하는 방향을 검토했습니다.</p></section>
-            <section><h2>검증 범위</h2><p>온디맨드 점검을 선택 구성으로 설계했습니다. 스캔 완료 여부, 결과 보고서와 최종 배포는 추가 확인 항목입니다.</p></section>
+        <nav class="case-toc" aria-label="프로젝트 목차">
+            <a href="#context">구축 배경</a>
+            <a href="#architecture">아키텍처</a>
+            <a href="#implementation">구축 과정</a>
+            <a href="#decisions">설계 판단</a>
+            <a href="#outcomes">결과와 기대 효과</a>
+            <a href="#next">남은 작업과 확장</a>
+        </nav>
+        <div class="sections case-sections">
+            <section class="case-section" id="context">
+                <h2>구축 배경</h2>
+                <p>이벤트가 아직 발생하지 않은 자산도 알려진 취약점이나 설정상 노출 지점을 점검할 필요가 있었습니다. 운영 이벤트를 보는 Wazuh와 별도로 자산 점검 도구를 검토했습니다.</p>
+            </section>
+            <section class="case-section" id="architecture">
+                <h2>아키텍처</h2>
+                <ol class="case-flow" aria-label="구성 및 처리 흐름">
+                    <li>점검 대상 범위</li>
+                    <li>GVM 관리 계층 → OpenVAS 스캐너</li>
+                    <li>점검 결과 검토 · 조치 우선순위</li>
+                </ol>
+                <p>목표 흐름입니다.</p>
+            </section>
+            <section class="case-section" id="implementation">
+                <h2>구축 과정</h2>
+                <p>OpenVAS·GVM에서 내부망을 점검 대상으로 설정한 기록이 있습니다. 스캐너, 관리 서비스, 피드와 보고서 저장 계층의 역할을 나눠 Docker 구성 방향을 검토했습니다.</p>
+            </section>
+            <section class="case-section" id="decisions">
+                <h2>설계 판단</h2>
+                <p>스캔 부하와 실행 시간을 관리하기 위해 온디맨드 방식을 검토했습니다. 점검 허용 범위와 작업 시간대를 명확히 하고 결과가 대상 자산의 운영 위험을 설명할 수 있어야 합니다.</p>
+            </section>
+            <section class="case-section" id="outcomes">
+                <h2>결과와 기대 효과</h2>
+                <p>대상 범위 설정과 도구 검토가 남아 있습니다. 기대 효과는 패치와 설정 조치의 우선순위를 정할 근거를 마련하는 것입니다. 스캔 완료, 발견 건수, 조치 효과는 확인된 자료가 없습니다.</p>
+            </section>
+            <section class="case-section" id="next">
+                <h2>남은 작업과 확장</h2>
+                <p>승인된 소규모 대상으로 완료 여부와 보고서 품질을 검증하고 결과의 오탐과 조치 가능성을 확인합니다. 이후 자산 그룹별 점검과 조치 후 재점검 흐름으로 확장할 수 있습니다.</p>
+            </section>
         </div>
         <nav class="related" aria-label="관련 사례"><a href="secubag.html">← Secubag 통합 아키텍처</a></nav>
     </main>

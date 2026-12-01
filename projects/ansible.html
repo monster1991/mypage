@@ -20,9 +20,44 @@
             <h1>Ansible 운영 자동화</h1>
             <p class="summary">인프라 설정 변경과 반복 점검을 재현 가능한 작업으로 실행하기 위한 설계안입니다.</p>
         </header>
-        <div class="sections">
-            <section><h2>역할</h2><p>서버와 네트워크 장비의 설정 변경, 점검, 계정 관리 작업을 자동화 후보로 두었습니다.</p></section>
-            <section><h2>검토 항목</h2><p>운영 적용에 앞서 변경 권한, 결과 검증, 실패 시 복구와 감사 이력 기준을 마련해야 합니다. 구현과 운영 적용은 향후 범위입니다.</p></section>
+        <nav class="case-toc" aria-label="프로젝트 목차">
+            <a href="#context">구축 배경</a>
+            <a href="#architecture">아키텍처</a>
+            <a href="#implementation">구축 과정</a>
+            <a href="#decisions">설계 판단</a>
+            <a href="#outcomes">결과와 기대 효과</a>
+            <a href="#next">남은 작업과 확장</a>
+        </nav>
+        <div class="sections case-sections">
+            <section class="case-section" id="context">
+                <h2>구축 배경</h2>
+                <p>반복 설정 변경이나 점검을 사람마다 다른 절차로 수행하면 작업 결과와 변경 이력을 비교하기 어렵습니다. Secubag-command에서 장비 운영 작업을 재현 가능하게 실행하는 방향을 잡았습니다.</p>
+            </section>
+            <section class="case-section" id="architecture">
+                <h2>아키텍처</h2>
+                <ol class="case-flow" aria-label="구성 및 처리 흐름">
+                    <li>작업 요청과 대상 검토</li>
+                    <li>계획된 Ansible 실행 계층</li>
+                    <li>결과 검증 · 실패 시 복구</li>
+                </ol>
+                <p>목표 흐름입니다.</p>
+            </section>
+            <section class="case-section" id="implementation">
+                <h2>구축 과정</h2>
+                <p>목표 설계에서 Ansible은 기존 인프라의 설정 변경과 점검을 맡고 Terraform은 자원 프로비저닝을 맡습니다. 작업 요청과 실행 이력은 관리 대상 환경과 분리하는 구조입니다.</p>
+            </section>
+            <section class="case-section" id="decisions">
+                <h2>설계 판단</h2>
+                <p>장비별 인증 방식과 권한이 달라 하나의 작업을 모든 시스템에 같은 방식으로 적용하기 어렵습니다. 변경 전 확인, 대상 제한, 승인과 실패 시 복구를 설계 기준으로 두었습니다.</p>
+            </section>
+            <section class="case-section" id="outcomes">
+                <h2>결과와 기대 효과</h2>
+                <p>현재는 설계 단계입니다. 반복 점검의 일관성과 실행 이력 추적을 기대하며, 실제 플레이북 배포나 작업 시간 절감 수치는 없습니다.</p>
+            </section>
+            <section class="case-section" id="next">
+                <h2>남은 작업과 확장</h2>
+                <p>읽기 전용 점검을 한정된 장비에서 검증한 뒤 동일 작업 재실행과 부분 실패를 확인할 수 있습니다. 이후 변경 작업은 승인·검증·복구 절차를 갖춘 작업부터 확대할 수 있습니다.</p>
+            </section>
         </div>
         <nav class="related" aria-label="관련 사례"><a href="secubag.html">← Secubag 통합 아키텍처</a></nav>
     </main>

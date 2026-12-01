@@ -20,9 +20,44 @@
             <h1>Terraform 인프라 프로비저닝</h1>
             <p class="summary">인프라 자원의 생성을 코드로 관리하기 위한 목표 구성입니다.</p>
         </header>
-        <div class="sections">
-            <section><h2>역할</h2><p>인프라 자원의 선언과 프로비저닝을 Terraform 영역으로 설계했습니다. 구축 후 설정 변경과 점검은 Ansible 영역에 배치했습니다.</p></section>
-            <section><h2>검토 항목</h2><p>프로바이더 적용 범위, 상태 파일 관리, 변경 검토 절차는 향후 설계·검증 항목입니다.</p></section>
+        <nav class="case-toc" aria-label="프로젝트 목차">
+            <a href="#context">구축 배경</a>
+            <a href="#architecture">아키텍처</a>
+            <a href="#implementation">구축 과정</a>
+            <a href="#decisions">설계 판단</a>
+            <a href="#outcomes">결과와 기대 효과</a>
+            <a href="#next">남은 작업과 확장</a>
+        </nav>
+        <div class="sections case-sections">
+            <section class="case-section" id="context">
+                <h2>구축 배경</h2>
+                <p>인프라 확장 시 자원 생성이 사람의 콘솔 작업에만 의존하면 변경 내용과 환경 간 차이를 추적하기 어렵습니다. 초기 프로비저닝을 선언적으로 관리하는 방향을 검토했습니다.</p>
+            </section>
+            <section class="case-section" id="architecture">
+                <h2>아키텍처</h2>
+                <ol class="case-flow" aria-label="구성 및 처리 흐름">
+                    <li>인프라 선언</li>
+                    <li>계획 검토 → 적용</li>
+                    <li>자원 및 상태 관리 → 운영 설정 인계</li>
+                </ol>
+                <p>목표 흐름입니다.</p>
+            </section>
+            <section class="case-section" id="implementation">
+                <h2>구축 과정</h2>
+                <p>Secubag-command 구상에서 Terraform을 인프라 자원 선언과 생성 영역에 배치했습니다. 생성 이후의 운영체제 및 애플리케이션 설정은 Ansible 범위입니다.</p>
+            </section>
+            <section class="case-section" id="decisions">
+                <h2>설계 판단</h2>
+                <p>도구 도입 전 실제 환경의 프로바이더 범위와 기존 자원을 코드로 관리할 때의 영향부터 확인해야 합니다. 상태 파일 보호, 동시 작업 제어와 계획 검토가 핵심 설계 과제입니다.</p>
+            </section>
+            <section class="case-section" id="outcomes">
+                <h2>결과와 기대 효과</h2>
+                <p>역할 분리와 도입 방향이 기록돼 있습니다. 반복 가능한 환경 생성과 변경 내역 검토를 기대하며, 실제 자원 배포 결과는 확인되지 않았습니다.</p>
+            </section>
+            <section class="case-section" id="next">
+                <h2>남은 작업과 확장</h2>
+                <p>독립 검증 환경에서 한 종류의 자원을 선정해 계획·적용·변경·정리 흐름을 검증할 수 있습니다. 이후 공통 패턴이 확인되면 모듈로 만들어 환경별 차이를 입력값으로 관리할 수 있습니다.</p>
+            </section>
         </div>
         <nav class="related" aria-label="관련 사례"><a href="secubag.html">← Secubag 통합 아키텍처</a></nav>
     </main>

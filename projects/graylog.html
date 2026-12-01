@@ -20,9 +20,43 @@
             <h1>Graylog 로그 수집·분석</h1>
             <p class="summary">FortiGate에서 전송하는 Syslog를 중앙에서 수집하고 관리자 활동을 확인한 사례입니다.</p>
         </header>
-        <div class="sections">
-            <section><h2>운영 경험</h2><p>서버에 직접 설치한 Graylog에 방화벽 로그를 모아 관리자 활동을 분석했습니다. 운영 환경에서는 로그 조회 접근을 제한했습니다.</p></section>
-            <section><h2>Secubag-monitor 통합</h2><p>상태·성능 지표는 Zabbix에서, 장비 로그는 Graylog에서 수집하는 구조를 설계했습니다. 장비별 수집 확대와 SIEM·SOAR 연계는 향후 범위입니다.</p></section>
+        <nav class="case-toc" aria-label="프로젝트 목차">
+            <a href="#context">구축 배경</a>
+            <a href="#architecture">아키텍처</a>
+            <a href="#implementation">구축 과정</a>
+            <a href="#decisions">설계 판단</a>
+            <a href="#outcomes">결과와 기대 효과</a>
+            <a href="#next">남은 작업과 확장</a>
+        </nav>
+        <div class="sections case-sections">
+            <section class="case-section" id="context">
+                <h2>구축 배경</h2>
+                <p>여러 방화벽의 관리자 활동을 확인할 때 장비별 로그에 의존하면 조회 지점이 분산됩니다. Syslog를 모아 운영 변경과 보안 이벤트를 추적할 토대가 필요했습니다.</p>
+            </section>
+            <section class="case-section" id="architecture">
+                <h2>아키텍처</h2>
+                <ol class="case-flow" aria-label="구성 및 처리 흐름">
+                    <li>FortiGate · Syslog</li>
+                    <li>Graylog · 수집과 검색</li>
+                    <li>운영자 · 관리자 활동 검토</li>
+                </ol>
+            </section>
+            <section class="case-section" id="implementation">
+                <h2>구축 과정</h2>
+                <p>서버에 직접 설치한 Graylog를 상시 운영하며 FortiGate Syslog와 관리자 활동을 조회했습니다. 이후 Secubag-monitor에서 지표는 Zabbix, 로그는 Graylog가 수집하는 역할 분리를 설계했습니다.</p>
+            </section>
+            <section class="case-section" id="decisions">
+                <h2>설계 판단</h2>
+                <p>로그 접근 경로는 제한하고 장비별 수집 성공과 파싱 품질은 별도 검증 대상으로 봤습니다. 수집 대상을 넓힐수록 인덱싱 비용, 보존 기간, 시간 동기화와 접근 권한을 함께 정해야 합니다.</p>
+            </section>
+            <section class="case-section" id="outcomes">
+                <h2>결과와 기대 효과</h2>
+                <p>방화벽 로그의 중앙 수집과 관리자 활동 분석 경험이 있습니다. 여러 소스의 이벤트를 한 화면에서 연결하는 것이 기대 효과이며, 분석 시간 단축과 장비별 전송 완전성은 확인되지 않았습니다.</p>
+            </section>
+            <section class="case-section" id="next">
+                <h2>남은 작업과 확장</h2>
+                <p>장비별 수집 여부, 필드와 타임스탬프, 저장량 및 보존 기준을 검증합니다. 공통 자산 식별 기준을 확보하면 지표와 로그, SIEM 상관분석을 순서대로 연계할 수 있습니다.</p>
+            </section>
         </div>
         <nav class="related" aria-label="관련 사례"><a href="secubag.html">← Secubag 통합 아키텍처</a></nav>
     </main>

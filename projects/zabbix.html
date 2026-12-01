@@ -26,18 +26,49 @@
                 <li>PostgreSQL</li>
             </ul>
         </header>
-        <div class="sections">
-            <section>
-                <h2>이기종 인프라 모니터링</h2>
-                <p>Windows·Linux 서버와 네트워크 장비를 대상으로 가용성 및 성능 데이터를 중앙에서 확인했습니다. Zabbix와 PostgreSQL을 기반으로 기존 운영 환경을 관리했습니다.</p>
+        <dl class="case-metrics" aria-label="프로젝트 핵심 사실">
+            <div><dt>과거 Zabbix 트리거 규모</dt><dd>약 4만 개</dd></div>
+            <div><dt>컨테이너 템플릿 수집 확인</dt><dd>Agent 2</dd></div>
+        </dl>
+        <nav class="case-toc" aria-label="프로젝트 목차">
+            <a href="#context">구축 배경</a>
+            <a href="#architecture">아키텍처</a>
+            <a href="#implementation">구축 과정</a>
+            <a href="#decisions">설계 판단</a>
+            <a href="#outcomes">결과와 기대 효과</a>
+            <a href="#next">남은 작업과 확장</a>
+        </nav>
+        <div class="sections case-sections">
+            <section class="case-section" id="context">
+                <h2>구축 배경</h2>
+                <p>Windows, Linux, 네트워크 장비가 섞인 여러 운영 환경에서 장애 징후와 가용성을 한곳에서 볼 필요가 있었습니다. 같은 종류의 장비라도 고객사마다 네트워크 접근 조건과 점검 항목이 달랐습니다.</p>
             </section>
-            <section>
-                <h2>Windows 사용자 정의 지표</h2>
-                <p>기본 항목으로 수집하기 어려운 값은 Agent의 UserParameter에서 PowerShell을 실행해 수집했습니다. 환경별 요구를 모니터링 항목에 반영하는 방식입니다.</p>
+            <section class="case-section" id="architecture">
+                <h2>아키텍처</h2>
+                <ol class="case-flow" aria-label="구성 및 처리 흐름">
+                    <li>Windows·Linux Agent / 네트워크 SNMP</li>
+                    <li>Zabbix Server · 항목 수집과 트리거 평가</li>
+                    <li>PostgreSQL · 이력 저장</li>
+                    <li>운영 화면 · 상태 및 경보 확인</li>
+                </ol>
             </section>
-            <section>
-                <h2>이전 및 자동화 검토</h2>
-                <p>신규 서버 전환은 기존 환경을 유지하면서 수집 결과를 비교하는 병행 검증 방식으로 검토했습니다. 호스트 등록과 템플릿 연결을 돕는 API·Python 자동화는 운영 대시보드 개발 과정에서 구상했으며, 개발이 중단된 상태입니다.</p>
+            <section class="case-section" id="implementation">
+                <h2>구축 과정</h2>
+                <p>Ubuntu에서 Zabbix Server와 PostgreSQL을 직접 운영하고 Agent·Agent 2로 서버 지표를 수집했습니다. Windows에서는 UserParameter가 PowerShell을 호출하고 반환값이 Zabbix 항목으로 들어가도록 구성했습니다. 별도 Secubag 환경에선 Agent 2 템플릿으로 컨테이너 지표 수집을 확인했습니다.</p>
+                <h3>전환 시 비교할 항목</h3>
+                <p>과거 서버는 Ubuntu 22.04, Zabbix 7.4.3과 PostgreSQL 14 계열을 사용했습니다. 신규 환경은 설치 확인 후 주요 Agent와 네트워크 장비의 최근 수집값, 트리거 발생·해제, 알림 경로를 기존 환경과 대조한 뒤 전환하는 방향입니다.</p>
+            </section>
+            <section class="case-section" id="decisions">
+                <h2>설계 판단</h2>
+                <p>공통 지표는 재사용 가능한 항목으로 두되 환경별 예외는 사용자 정의 지표로 수용했습니다. Agent 관리는 고객사 네트워크에 따라 열리지 않을 수 있는 원격 SMB에 공통으로 의존하지 않는 방향을 잡았습니다. 서버 이전은 기존 수집을 유지한 채 신규 서버와 비교하는 방식을 선택했습니다.</p>
+            </section>
+            <section class="case-section" id="outcomes">
+                <h2>결과와 기대 효과</h2>
+                <p>Windows 사용자 정의 값과 Docker 컨테이너 지표를 수집한 기록이 있습니다. 기대한 효과는 수집 항목의 일관성과 장애 징후 확인 범위 확대입니다. 호스트 등록과 템플릿 연결을 자동화하는 대시보드 개발은 중단 상태이며 절감 시간을 측정한 기록은 없습니다.</p>
+            </section>
+            <section class="case-section" id="next">
+                <h2>남은 작업과 확장</h2>
+                <p>신규 서버 전환 전 설정·데이터 백업 복구를 검증하고 두 서버의 수집 누락, 처리 지연과 경보 차이를 비교할 수 있습니다. 이후 대시보드에서 API 등록을 재개한다면 호스트 중복 방지와 실패 재처리부터 검증하는 방향입니다.</p>
             </section>
         </div>
         <nav class="related" aria-labelledby="related-title">

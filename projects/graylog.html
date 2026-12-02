@@ -5,60 +5,69 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="FortiGate에서 전송하는 Syslog를 중앙에서 수집하고 관리자 활동을 확인한 사례입니다.">
     <title>Graylog 로그 수집·분석 | 조성지</title>
+    <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" rel="stylesheet">
     <link rel="stylesheet" href="portfolio.css">
 </head>
 <body>
-    <header class="site-header">
-        <nav class="wrap" aria-label="프로필">
-            <a href="../index.html">조성지</a>
-            <a href="../index.html#portfolio">← 포트폴리오</a>
-        </nav>
+<nav class="nav" aria-label="프로필"><div class="nav-inner"><a href="../index.html" class="logo">SJ.</a><a href="../index.html#portfolio" class="back">← 프로필 포트폴리오</a></div></nav>
+<main class="container">
+    <header class="hero">
+        <p class="eyebrow">기존 운영 및 통합 설계</p>
+        <h1>Graylog 로그 수집·분석</h1>
+        <p class="hero-description">FortiGate에서 전송하는 Syslog를 중앙에서 수집하고 관리자 활동을 확인한 사례입니다.</p>
     </header>
-    <main class="wrap">
-        <header class="hero">
-            <p class="status">기존 운영 및 통합 설계</p>
-            <h1>Graylog 로그 수집·분석</h1>
-            <p class="summary">FortiGate에서 전송하는 Syslog를 중앙에서 수집하고 관리자 활동을 확인한 사례입니다.</p>
-        </header>
-        <nav class="case-toc" aria-label="프로젝트 목차">
-            <a href="#context">구축 배경</a>
-            <a href="#architecture">아키텍처</a>
-            <a href="#implementation">구축 과정</a>
-            <a href="#decisions">설계 판단</a>
-            <a href="#outcomes">결과와 기대 효과</a>
-            <a href="#next">남은 작업과 확장</a>
-        </nav>
-        <div class="sections case-sections">
-            <section class="case-section" id="context">
-                <h2>구축 배경</h2>
-                <p>여러 방화벽의 관리자 활동을 확인할 때 장비별 로그에 의존하면 조회 지점이 분산됩니다. Syslog를 모아 운영 변경과 보안 이벤트를 추적할 토대가 필요했습니다.</p>
-            </section>
-            <section class="case-section" id="architecture">
-                <h2>아키텍처</h2>
-                <ol class="case-flow" aria-label="구성 및 처리 흐름">
-                    <li>FortiGate · Syslog</li>
-                    <li>Graylog · 수집과 검색</li>
-                    <li>운영자 · 관리자 활동 검토</li>
-                </ol>
-            </section>
-            <section class="case-section" id="implementation">
-                <h2>구축 과정</h2>
-                <p>서버에 직접 설치한 Graylog를 상시 운영하며 FortiGate Syslog와 관리자 활동을 조회했습니다. 이후 Secubag-monitor에서 지표는 Zabbix, 로그는 Graylog가 수집하는 역할 분리를 설계했습니다.</p>
-            </section>
-            <section class="case-section" id="decisions">
-                <h2>설계 판단</h2>
-                <p>로그 접근 경로는 제한하고 장비별 수집 성공과 파싱 품질은 별도 검증 대상으로 봤습니다. 수집 대상을 넓힐수록 인덱싱 비용, 보존 기간, 시간 동기화와 접근 권한을 함께 정해야 합니다.</p>
-            </section>
-            <section class="case-section" id="outcomes">
-                <h2>결과와 기대 효과</h2>
-                <p>방화벽 로그의 중앙 수집과 관리자 활동 분석 경험이 있습니다. 여러 소스의 이벤트를 한 화면에서 연결하는 것이 기대 효과이며, 분석 시간 단축과 장비별 전송 완전성은 확인되지 않았습니다.</p>
-            </section>
-            <section class="case-section" id="next">
-                <h2>남은 작업과 확장</h2>
-                <p>장비별 수집 여부, 필드와 타임스탬프, 저장량 및 보존 기준을 검증합니다. 공통 자산 식별 기준을 확보하면 지표와 로그, SIEM 상관분석을 순서대로 연계할 수 있습니다.</p>
-            </section>
+    <nav class="case-toc" aria-label="사례 목차">
+        <a href="#why">Why</a>
+        <a href="#approach">Approach</a>
+        <a href="#architecture">Architecture</a>
+        <a href="#implementation">Implementation</a>
+        <a href="#result">Result</a>
+        <a href="#next">Next</a>
+        <a href="#lesson">What I Learned</a>
+    </nav>
+
+    <section class="section" id="why">
+        <div class="section-header"><span class="section-number" aria-hidden="true">01</span><h2 class="section-title">Why<span class="section-korean"> · 왜 만들었나</span></h2></div>
+        <p class="section-description">장비별 화면을 번갈아 조회하면 여러 방화벽에 걸친 변경 경위를 확인하기 어렵습니다.</p><div class="card"><h3>여러 장비의 관리자 활동을 함께 조회하기</h3><p>여러 방화벽의 관리자 활동을 확인할 때 장비별 로그에 의존하면 조회 지점이 분산됩니다. Syslog를 모아 운영 변경과 보안 이벤트를 추적할 토대가 필요했습니다.</p></div>
+    </section>
+
+    <section class="section" id="approach">
+        <div class="section-header"><span class="section-number" aria-hidden="true">02</span><h2 class="section-title">Approach<span class="section-korean"> · 어떤 운영을 목표로 했나</span></h2></div>
+        <p class="section-description">일관된 기준으로 로그에 접근하고, 상태 지표에서 발견한 이상 징후를 장비의 이벤트나 관리자 변경 이력과 대조하는 환경을 목표로 했습니다.</p><div class="design-grid"><div class="design-card"><h3>운영 목표</h3><p>여러 장비의 관리자 활동을 함께 조회하기</p></div><div class="design-card"><h3>설계에서 고려한 점</h3><p>로그 접근 경로는 제한하고 장비별 수집 성공과 파싱 품질은 별도 검증 대상으로 봤습니다. 수집 대상을 넓힐수록 인덱싱 비용, 보존 기간, 시간 동기화와 접근 권한을 함께 정해야 합니다.</p></div></div>
+    </section>
+
+    <section class="section" id="architecture">
+        <div class="section-header"><span class="section-number" aria-hidden="true">03</span><h2 class="section-title">Architecture<span class="section-korean"> · 어떻게 설계했나</span></h2></div>
+        <p class="section-description">FortiGate에서 Syslog를 수집하고 Graylog에서 검색합니다. 소스를 확장할 때 장비 식별자, 타임스탬프와 보존 기준을 함께 정하는 방향입니다.</p><div class="architecture" aria-label="구성 흐름">
+            <div class="architecture-node">FortiGate · Syslog</div>
+            <div class="arrow" aria-hidden="true">↓</div>
+            <div class="architecture-node">Graylog · 수집과 검색</div>
+            <div class="arrow" aria-hidden="true">↓</div>
+            <div class="architecture-node">운영자 · 관리자 활동 검토</div>
         </div>
-        <nav class="related" aria-label="관련 사례"><a href="secubag.html">← Secubag 통합 아키텍처</a></nav>
-    </main>
+    </section>
+
+    <section class="section" id="implementation">
+        <div class="section-header"><span class="section-number" aria-hidden="true">04</span><h2 class="section-title">Implementation<span class="section-korean"> · 무엇을 했나</span></h2></div>
+        <div class="timeline"><div class="timeline-item"><h3 class="timeline-title">수행한 작업</h3><p class="timeline-description">서버에 직접 설치한 Graylog를 상시 운영하며 FortiGate Syslog와 관리자 활동을 조회했습니다. 이후 Secubag-monitor에서 지표는 Zabbix, 로그는 Graylog가 수집하는 역할 분리를 설계했습니다.</p></div></div>
+    </section>
+
+    <section class="section" id="result">
+        <div class="section-header"><span class="section-number" aria-hidden="true">05</span><h2 class="section-title">Result<span class="section-korean"> · 어떤 결과를 얻었나</span></h2></div>
+        <div class="result-grid"><div class="result-card"><strong>기존 운영 및 통합 설계</strong><span>FortiGate에서 전송하는 Syslog를 중앙에서 수집하고 관리자 활동을 확인한 사례입니다.</span></div><div class="result-card"><h3>확인한 범위와 기대 효과</h3><p>방화벽 로그의 중앙 수집과 관리자 활동 분석 경험이 있습니다. 여러 소스의 이벤트를 한 화면에서 연결하는 것이 기대 효과이며, 분석 시간 단축과 장비별 전송 완전성은 확인되지 않았습니다.</p></div></div>
+    </section>
+
+    <section class="section" id="next">
+        <div class="section-header"><span class="section-number" aria-hidden="true">06</span><h2 class="section-title">Next<span class="section-korean"> · 앞으로 무엇을 할까</span></h2></div>
+        <div class="next-card"><h3>후속 검증과 확장</h3><p>장비별 수집 여부, 필드와 타임스탬프, 저장량 및 보존 기준을 검증합니다. 공통 자산 식별 기준을 확보하면 지표와 로그, SIEM 상관분석을 순서대로 연계할 수 있습니다.</p></div>
+    </section>
+
+    <section class="section" id="lesson">
+        <div class="section-header"><span class="section-number" aria-hidden="true">07</span><h2 class="section-title">What I Learned<span class="section-korean"> · 작업 후 느낀 점</span></h2></div>
+        <div class="card"><h3>운영 관점에서 남은 생각</h3><p>로그가 들어온다는 확인과 해당 로그를 장애 분석에 쓸 수 있는지의 확인은 서로 다른 검증이라는 점이 중요했습니다.</p></div>
+    </section>
+    <aside class="card case-links case-related" aria-label="관련 사례"><a href="secubag.html">← Secubag 통합 아키텍처</a></aside>
+    <footer><span>조성지 · Infrastructure Engineer</span><a href="../index.html#portfolio">프로필로 →</a></footer>
+</main>
 </body>
 </html>

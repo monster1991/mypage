@@ -5,37 +5,44 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="중앙 인증과 접근 제어, 모니터링과 로그 수집, 운영 자동화를 하나의 구조로 설계한 인프라·보안 플랫폼입니다.">
     <title>Secubag 통합 인프라·보안 아키텍처 | 조성지</title>
+    <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" rel="stylesheet">
     <link rel="stylesheet" href="portfolio.css">
 </head>
 <body>
-    <header class="site-header">
-        <nav class="wrap" aria-label="프로필">
-            <a href="../index.html">조성지</a>
-            <a href="../index.html#portfolio">← 포트폴리오</a>
-        </nav>
+<nav class="nav" aria-label="프로필"><div class="nav-inner"><a href="../index.html" class="logo">SJ.</a><a href="../index.html#portfolio" class="back">← 프로필 포트폴리오</a></div></nav>
+<main class="container">
+    <header class="hero">
+        <p class="eyebrow">목표 아키텍처 · 단계별 구축</p>
+        <h1>Secubag 통합 인프라·보안 아키텍처</h1>
+        <p class="hero-description">중앙 인증과 접근 제어, 모니터링과 로그 수집, 운영 자동화를 하나의 구조로 설계한 인프라·보안 플랫폼입니다.</p>
     </header>
-    <main class="wrap">
-        <header class="hero">
-            <p class="status">목표 아키텍처 · 단계별 구축</p>
-            <h1>Secubag 통합 인프라·보안 아키텍처</h1>
-            <p class="summary">중앙 인증과 접근 제어, 모니터링과 로그 수집, 운영 자동화를 하나의 구조로 설계한 인프라·보안 플랫폼입니다.</p>
-        </header>
-        <nav class="case-toc" aria-label="프로젝트 목차">
-            <a href="#context">구축 배경</a>
-            <a href="#architecture">아키텍처</a>
-            <a href="#implementation">구축 과정</a>
-            <a href="#decisions">설계 판단</a>
-            <a href="#outcomes">결과와 기대 효과</a>
-            <a href="#next">남은 작업과 확장</a>
-        </nav>
-        <div class="sections case-sections">
-            <section class="case-section" id="context">
-                <h2>구축 배경</h2>
-                <p>각각 운영하던 계정 금고, 원격 접속, 지표와 로그를 같은 운영 흐름으로 연결하는 것이 목표였습니다. 계정 정보가 있는 곳과 사람의 로그인을 판정하는 곳, 실제 접속 권한을 집행하는 곳을 구분해 책임을 명확히 할 필요가 있었습니다.</p>
-            </section>
-            <section class="case-section" id="architecture" aria-labelledby="architecture-title">
-                <h2 id="architecture-title">목표 아키텍처</h2>
-                <div class="architecture-entry">
+    <nav class="case-toc" aria-label="사례 목차">
+        <a href="#why">Why</a>
+        <a href="#approach">Approach</a>
+        <a href="#architecture">Architecture</a>
+        <a href="#implementation">Implementation</a>
+        <a href="#result">Result</a>
+        <a href="#next">Next</a>
+        <a href="#lesson">What I Learned</a>
+    </nav>
+
+    <section class="section" id="why">
+        <div class="section-header"><span class="section-number" aria-hidden="true">01</span><h2 class="section-title">Why<span class="section-korean"> · 왜 만들었나</span></h2></div>
+        <p class="section-description">금고, 원격 접속, 모니터링의 사용 절차가 서로 달랐습니다. 접근 경로를 통합하되 인증, 장비 계정 관리, 서비스 권한의 책임을 분리할 필요가 있었습니다.</p><div class="card"><h3>권한을 한 곳에서 검증할 수 있는 운영 진입점</h3><p>각각 운영하던 계정 금고, 원격 접속, 지표와 로그를 같은 운영 흐름으로 연결하는 것이 목표였습니다. 계정 정보가 있는 곳과 사람의 로그인을 판정하는 곳, 실제 접속 권한을 집행하는 곳을 구분해 책임을 명확히 할 필요가 있었습니다.</p></div>
+    </section>
+
+    <section class="section" id="approach">
+        <div class="section-header"><span class="section-number" aria-hidden="true">02</span><h2 class="section-title">Approach<span class="section-korean"> · 어떤 운영을 목표로 했나</span></h2></div>
+        <p class="section-description">서비스마다 배포와 복구를 따로 수행하고, 운영자는 동일한 인증 정책 아래 권한이 있는 기능에 접근하는 환경을 목표로 했습니다.</p><div class="design-grid"><div class="design-card"><h3>운영 목표</h3><p>권한을 한 곳에서 검증할 수 있는 운영 진입점</p></div><div class="design-card"><h3>설계에서 고려한 점</h3><p>초기에는 기존 클라우드 자원과 Compose를 활용해 운영 부담을 낮췄습니다. 같은 호스트의 자원과 장애 영향은 공유하지만 설정·데이터를 서비스별로 나누면 배포, 백업, 이전 범위를 좁힐 수 있습니다. 중앙 IdP의 인증 성공과 각 서비스의 리소스 접근 허용도 별도 조건으로 설계했습니다.</p></div></div>
+    </section>
+
+    <section class="section" id="architecture">
+        <div class="section-header"><span class="section-number" aria-hidden="true">03</span><h2 class="section-title">Architecture<span class="section-korean"> · 어떻게 설계했나</span></h2></div>
+        <p class="section-description">Vaultwarden을 기준으로 Core를 구성하고, 모니터링과 로그 수집은 Monitor로 분리합니다. Command는 검증과 복구 기준을 정한 작업부터 도입하는 구조입니다.</p><figure class="case-figure">
+            <a href="secubag-architecture.svg"><img src="secubag-architecture.svg" width="1160" height="740" alt="Secubag 목표 아키텍처. Authentik이 사용자 인증을 맡고 Core는 원격 접속·계정 관리, Monitor는 지표·로그 수집, Command는 계획된 자동화를 담당합니다."></a>
+            <figcaption>Secubag 목표 아키텍처 · <a href="secubag-architecture.svg">그림 크게 보기</a></figcaption>
+        </figure>
+        <div class="case-links"><div class="architecture-entry">
                     <strong>운영 사용자 → <a href="authentik.html">Authentik</a></strong>
                     <p>SSO와 필수 2차 인증을 거쳐 권한이 있는 운영 영역에 접근하는 구조입니다.</p>
                 </div>
@@ -72,36 +79,37 @@
                 <div class="architecture-entry">
                     <strong>관리 대상 인프라</strong>
                     <p><a href="fortigate.html">FortiGate</a> 방화벽, Windows·Linux 서버, NAS, 클라우드와 네트워크 장비</p>
-                </div>
-            </section>
-            <section class="case-section">
-                <h2>데이터와 작업의 흐름</h2>
-                <ul class="flow-list">
+                </div></div>
+        <div class="card"><h3>데이터와 작업의 흐름</h3><ul class="flow-list">
                     <li><strong>인증·접속</strong> · 운영 사용자 → Authentik → 권한이 있는 운영 도구. Guacamole을 통해 원격 접속 대상에 연결하는 설계입니다.</li>
                     <li><strong>모니터링</strong> · 관리 대상 → SNMP·Agent → Zabbix. 상태와 성능 지표를 수집합니다.</li>
                     <li><strong>로그</strong> · 방화벽 등 로그 발생 장비 → Syslog → Graylog. 수집한 이벤트의 통합 분석과 대응에 SIEM·SOAR를 연계할 계획입니다.</li>
                     <li><strong>자동화</strong> · 운영 영역에서 요청한 작업을 Secubag-command가 받아 관리 대상에 실행하는 구상입니다.</li>
-                </ul>
-            </section>
-            <section class="case-section" id="implementation">
-                <h2>구축 과정</h2>
-                <p>기존 Vaultwarden을 유지한 채 Authentik과 Guacamole을 서비스별 Compose 프로젝트로 추가했습니다. Nginx를 웹 진입점으로 두는 구성을 설계하고 로컬 HTTP·HTTPS 요청을 확인했습니다. Zabbix Agent 2의 컨테이너 템플릿은 별도로 적용해 지표 수집을 시험했습니다.</p>
-                <h3>단계별 검증 기준</h3>
-                <p>기반 구축은 서비스별 재시작과 데이터 보존으로, 인증 통합은 권한이 다른 사용자로, 관측 통합은 테스트 지표와 로그가 실제 저장·조회되는지로 판단합니다. 이렇게 나누면 한 서비스의 설치 성공만으로 전체 흐름을 완료 처리하는 일을 피할 수 있습니다.</p>
-            </section>
-            <section class="case-section" id="decisions">
-                <h2>설계 판단</h2>
-                <p>초기에는 기존 클라우드 자원과 Compose를 활용해 운영 부담을 낮췄습니다. 같은 호스트의 자원과 장애 영향은 공유하지만 설정·데이터를 서비스별로 나누면 배포, 백업, 이전 범위를 좁힐 수 있습니다. 중앙 IdP의 인증 성공과 각 서비스의 리소스 접근 허용도 별도 조건으로 설계했습니다.</p>
-            </section>
-            <section class="case-section" id="outcomes">
-                <h2>결과와 기대 효과</h2>
-                <p>초기 인증 환경과 게이트웨이 구성 작업을 진행했고 컨테이너 지표 수집을 확인했습니다. 목표는 운영 진입점을 단순화하고 장애·보안 이벤트의 탐색 범위를 줄이는 것입니다. 전체 통합 운영의 가용성이나 대응 시간 개선을 보여 주는 측정치는 확보되지 않았습니다.</p>
-            </section>
-            <section class="case-section" id="next">
-                <h2>남은 작업과 확장</h2>
-                <p>먼저 대표 사용자와 비상 관리자로 SSO, 서비스 권한, 세션 회수 및 복구를 검증합니다. 이후 지표·로그 소스를 확대하고 수집 누락과 보존을 확인한 뒤 SIEM·SOAR를 연계할 수 있습니다. 업무 자동화는 승인, 검증, 복구를 갖춘 제한된 작업부터 확장하는 구조입니다.</p>
-            </section>
-        </div>
-    </main>
+                </ul></div>
+    </section>
+
+    <section class="section" id="implementation">
+        <div class="section-header"><span class="section-number" aria-hidden="true">04</span><h2 class="section-title">Implementation<span class="section-korean"> · 무엇을 했나</span></h2></div>
+        <div class="timeline"><div class="timeline-item"><h3 class="timeline-title">수행한 작업</h3><p class="timeline-description">기존 Vaultwarden을 유지한 채 Authentik과 Guacamole을 서비스별 Compose 프로젝트로 추가했습니다. Nginx를 웹 진입점으로 두는 구성을 설계하고 로컬 HTTP·HTTPS 요청을 확인했습니다. Zabbix Agent 2의 컨테이너 템플릿은 별도로 적용해 지표 수집을 시험했습니다.</p></div><div class="timeline-item"><h3>단계별 검증 기준</h3>
+                <p>기반 구축은 서비스별 재시작과 데이터 보존으로, 인증 통합은 권한이 다른 사용자로, 관측 통합은 테스트 지표와 로그가 실제 저장·조회되는지로 판단합니다. 이렇게 나누면 한 서비스의 설치 성공만으로 전체 흐름을 완료 처리하는 일을 피할 수 있습니다.</p></div></div>
+    </section>
+
+    <section class="section" id="result">
+        <div class="section-header"><span class="section-number" aria-hidden="true">05</span><h2 class="section-title">Result<span class="section-korean"> · 어떤 결과를 얻었나</span></h2></div>
+        <div class="result-grid"><div class="result-card"><strong>목표 아키텍처 · 단계별 구축</strong><span>중앙 인증과 접근 제어, 모니터링과 로그 수집, 운영 자동화를 하나의 구조로 설계한 인프라·보안 플랫폼입니다.</span></div><div class="result-card"><h3>확인한 범위와 기대 효과</h3><p>초기 인증 환경과 게이트웨이 구성 작업을 진행했고 컨테이너 지표 수집을 확인했습니다. 목표는 운영 진입점을 단순화하고 장애·보안 이벤트의 탐색 범위를 줄이는 것입니다. 전체 통합 운영의 가용성이나 대응 시간 개선을 보여 주는 측정치는 확보되지 않았습니다.</p></div></div>
+    </section>
+
+    <section class="section" id="next">
+        <div class="section-header"><span class="section-number" aria-hidden="true">06</span><h2 class="section-title">Next<span class="section-korean"> · 앞으로 무엇을 할까</span></h2></div>
+        <div class="next-card"><h3>후속 검증과 확장</h3><p>먼저 대표 사용자와 비상 관리자로 SSO, 서비스 권한, 세션 회수 및 복구를 검증합니다. 이후 지표·로그 소스를 확대하고 수집 누락과 보존을 확인한 뒤 SIEM·SOAR를 연계할 수 있습니다. 업무 자동화는 승인, 검증, 복구를 갖춘 제한된 작업부터 확장하는 구조입니다.</p></div>
+    </section>
+
+    <section class="section" id="lesson">
+        <div class="section-header"><span class="section-number" aria-hidden="true">07</span><h2 class="section-title">What I Learned<span class="section-korean"> · 작업 후 느낀 점</span></h2></div>
+        <div class="card"><h3>운영 관점에서 남은 생각</h3><p>서비스가 하나씩 동작해도 사용자·권한·접속·기록이 끝까지 이어지는지는 따로 확인해야 한다고 느꼈습니다.</p></div>
+    </section>
+
+    <footer><span>조성지 · Infrastructure Engineer</span><a href="../index.html#portfolio">프로필로 →</a></footer>
+</main>
 </body>
 </html>

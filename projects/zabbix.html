@@ -1,84 +1,559 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ko">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="여러 고객사에 분산된 서버와 네트워크 장비의 상태를 중앙에서 수집하고, 기본 지표로 포착하기 어려운 항목을 보완했습니다.">
-    <title>Zabbix 통합 모니터링 | 조성지</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Zabbix Monitoring Automation Project - 조성지 포트폴리오">
+
+    <title>Zabbix Monitoring Automation | 조성지</title>
+
+    <link rel="preconnect" href="https://cdn.jsdelivr.net">
+    <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" rel="stylesheet">
+
     <link rel="stylesheet" href="portfolio.css">
 </head>
+
 <body>
-    <header class="site-header">
-        <nav class="wrap" aria-label="프로필">
-            <a href="../index.html">조성지</a>
-            <a href="../index.html#portfolio">← 포트폴리오</a>
-        </nav>
-    </header>
-    <main class="wrap">
-        <header class="hero">
-            <p class="status">운영 경험</p>
-            <h1>Zabbix 통합 모니터링</h1>
-            <p class="summary">여러 고객사에 분산된 서버와 네트워크 장비의 상태를 중앙에서 수집하고, 기본 지표로 포착하기 어려운 항목을 보완했습니다.</p>
-            <ul class="tags" aria-label="사용 기술">
-                <li>Zabbix</li>
-                <li>Agent 2</li>
-                <li>PowerShell</li>
-                <li>PostgreSQL</li>
-            </ul>
-        </header>
-        <dl class="case-metrics" aria-label="프로젝트 핵심 사실">
-            <div><dt>과거 Zabbix 트리거 규모</dt><dd>약 4만 개</dd></div>
-            <div><dt>컨테이너 템플릿 수집 확인</dt><dd>Agent 2</dd></div>
-        </dl>
-        <nav class="case-toc" aria-label="프로젝트 목차">
-            <a href="#context">구축 배경</a>
-            <a href="#architecture">아키텍처</a>
-            <a href="#implementation">구축 과정</a>
-            <a href="#decisions">설계 판단</a>
-            <a href="#outcomes">결과와 기대 효과</a>
-            <a href="#next">남은 작업과 확장</a>
-        </nav>
-        <div class="sections case-sections">
-            <section class="case-section" id="context">
-                <h2>구축 배경</h2>
-                <p>Windows, Linux, 네트워크 장비가 섞인 여러 운영 환경에서 장애 징후와 가용성을 한곳에서 볼 필요가 있었습니다. 같은 종류의 장비라도 고객사마다 네트워크 접근 조건과 점검 항목이 달랐습니다.</p>
-            </section>
-            <section class="case-section" id="architecture">
-                <h2>아키텍처</h2>
-                <ol class="case-flow" aria-label="구성 및 처리 흐름">
-                    <li>Windows·Linux Agent / 네트워크 SNMP</li>
-                    <li>Zabbix Server · 항목 수집과 트리거 평가</li>
-                    <li>PostgreSQL · 이력 저장</li>
-                    <li>운영 화면 · 상태 및 경보 확인</li>
-                </ol>
-            </section>
-            <section class="case-section" id="implementation">
-                <h2>구축 과정</h2>
-                <p>Ubuntu에서 Zabbix Server와 PostgreSQL을 직접 운영하고 Agent·Agent 2로 서버 지표를 수집했습니다. Windows에서는 UserParameter가 PowerShell을 호출하고 반환값이 Zabbix 항목으로 들어가도록 구성했습니다. 별도 Secubag 환경에선 Agent 2 템플릿으로 컨테이너 지표 수집을 확인했습니다.</p>
-                <h3>전환 시 비교할 항목</h3>
-                <p>과거 서버는 Ubuntu 22.04, Zabbix 7.4.3과 PostgreSQL 14 계열을 사용했습니다. 신규 환경은 설치 확인 후 주요 Agent와 네트워크 장비의 최근 수집값, 트리거 발생·해제, 알림 경로를 기존 환경과 대조한 뒤 전환하는 방향입니다.</p>
-            </section>
-            <section class="case-section" id="decisions">
-                <h2>설계 판단</h2>
-                <p>공통 지표는 재사용 가능한 항목으로 두되 환경별 예외는 사용자 정의 지표로 수용했습니다. Agent 관리는 고객사 네트워크에 따라 열리지 않을 수 있는 원격 SMB에 공통으로 의존하지 않는 방향을 잡았습니다. 서버 이전은 기존 수집을 유지한 채 신규 서버와 비교하는 방식을 선택했습니다.</p>
-            </section>
-            <section class="case-section" id="outcomes">
-                <h2>결과와 기대 효과</h2>
-                <p>Windows 사용자 정의 값과 Docker 컨테이너 지표를 수집한 기록이 있습니다. 기대한 효과는 수집 항목의 일관성과 장애 징후 확인 범위 확대입니다. 호스트 등록과 템플릿 연결을 자동화하는 대시보드 개발은 중단 상태이며 절감 시간을 측정한 기록은 없습니다.</p>
-            </section>
-            <section class="case-section" id="next">
-                <h2>남은 작업과 확장</h2>
-                <p>신규 서버 전환 전 설정·데이터 백업 복구를 검증하고 두 서버의 수집 누락, 처리 지연과 경보 차이를 비교할 수 있습니다. 이후 대시보드에서 API 등록을 재개한다면 호스트 중복 방지와 실패 재처리부터 검증하는 방향입니다.</p>
-            </section>
+
+<!-- =========================
+     Navigation
+========================= -->
+
+<nav class="nav">
+    <div class="nav-inner">
+        <a href="../index.html#portfolio" class="logo">
+            SJ.
+        </a>
+
+        <a href="../index.html#portfolio" class="back">
+            ← 프로필로
+        </a>
+    </div>
+</nav>
+
+
+<main class="container">
+
+    <!-- =========================
+         HERO
+    ========================= -->
+
+    <section class="hero">
+
+        <div class="eyebrow">
+            운영 사례 · 자동화 설계
         </div>
-        <nav class="related" aria-labelledby="related-title">
-            <h2 id="related-title">관련 사례</h2>
-            <ul>
-                <li><a href="secubag.html">Secubag 통합 아키텍처</a></li>
-                <li><a href="graylog.html">Graylog 로그 수집·분석</a></li>
-                <li><a href="fortigate.html">FortiGate 방화벽 운영</a></li>
+
+        <h1>
+            Zabbix<br>
+            Monitoring Automation
+        </h1>
+
+        <p class="hero-description">
+            서버와 서비스가 증가할수록 모니터링 운영은
+            단순 반복 작업에서 복잡한 운영 문제로 변하기 시작했습니다.
+            이 프로젝트는 여러 운영 환경의 가용성과 성능을 중앙에서 확인하고, 공통 지표와 환경별 예외를 함께 관리하기 위해 시작되었습니다. 반복적인 등록 작업은 별도 대시보드의 자동화 후보로 검토했습니다.
+        </p>
+
+        <div class="tags">
+            <span class="tag">Zabbix</span>
+            <span class="tag">Monitoring</span>
+            <span class="tag">Automation</span>
+            <span class="tag">API</span>
+            <span class="tag">Python</span>
+            <span class="tag">Infrastructure</span>
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         STATS
+    ========================= -->
+
+    <nav class="case-toc" aria-label="사례 목차">
+        <a href="#why">Why</a>
+        <a href="#approach">Approach</a>
+        <a href="#architecture">Architecture</a>
+        <a href="#implementation">Implementation</a>
+        <a href="#result">Result</a>
+        <a href="#next">Next</a>
+        <a href="#lesson">What I Learned</a>
+    </nav>
+
+    <section class="stats">
+
+        <div class="stat">
+            <div class="stat-number">약 4만</div>
+            <div class="stat-label">과거 등록 트리거 규모</div>
+        </div>
+
+        <div class="stat">
+            <div class="stat-number">Agent 2</div>
+            <div class="stat-label">컨테이너 지표 수집 확인</div>
+        </div>
+
+        <div class="stat">
+            <div class="stat-number">설계 단계</div>
+            <div class="stat-label">등록 자동화 운영 적용 전</div>
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         01 WHY
+    ========================= -->
+
+    <section class="section" id="why">
+
+        <div class="section-header">
+            <span class="section-number">01</span>
+            <h2 class="section-title">Why</h2>
+        </div>
+
+        <p class="section-description">
+            서버 환경이 확장되면서 기존의 수동 중심 운영 방식은
+            점점 한계가 명확해졌습니다.
+            단순히 모니터링 시스템을 구축하는 것보다
+            지속적으로 증가하는 인프라를 어떻게 안정적으로 관리할 것인지가
+            더 중요한 문제라고 판단했습니다.
+        </p>
+
+        <div class="problem-list">
+
+            <div class="problem">
+                <div class="problem-number">01</div>
+
+                <div>
+                    <div class="problem-title">
+                        반복적인 Host 등록 작업
+                    </div>
+
+                    <div class="problem-description">
+                        신규 서버가 추가될 때마다 Host, Template,
+                        Interface 등의 설정을 반복적으로 등록해야 했습니다.
+                    </div>
+                </div>
+            </div>
+
+
+            <div class="problem">
+                <div class="problem-number">02</div>
+
+                <div>
+                    <div class="problem-title">
+                        운영 환경의 표준화 필요
+                    </div>
+
+                    <div class="problem-description">
+                        담당자 또는 상황에 따라 모니터링 설정이 달라질 수 있었으며,
+                        설정 편차가 장기적으로 운영 리스크가 될 수 있었습니다.
+                    </div>
+                </div>
+            </div>
+
+
+            <div class="problem">
+                <div class="problem-number">03</div>
+
+                <div>
+                    <div class="problem-title">
+                        인프라 확장에 따른 운영 부담
+                    </div>
+
+                    <div class="problem-description">
+                        관리 대상 서버가 증가할수록 동일한 작업에 투입되는
+                        운영 부담이 커지는 문제가 있었습니다.
+                    </div>
+                </div>
+            </div>
+
+
+            <div class="problem">
+                <div class="problem-number">04</div>
+
+                <div>
+                    <div class="problem-title">
+                        장애 대응에 집중할 수 있는 환경 필요
+                    </div>
+
+                    <div class="problem-description">
+                        운영자가 반복적인 설정 작업보다
+                        실제 장애 분석과 인프라 개선에 집중할 수 있도록
+                        운영 방식을 개선할 필요가 있었습니다.
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         02 APPROACH
+    ========================= -->
+
+    <section class="section" id="approach">
+
+        <div class="section-header">
+            <span class="section-number">02</span>
+            <h2 class="section-title">Approach</h2>
+        </div>
+
+        <p class="section-description">
+            자동화를 단순히 "작업을 대신 수행하는 스크립트"로 만들기보다,
+            운영 환경이 커져도 유지할 수 있는 구조를 만드는 것을 목표로 했습니다.
+        </p>
+
+
+        <div class="design-grid">
+
+            <div class="design-card">
+                <h3>01 · Standardization</h3>
+
+                <p>
+                    서버 등록 및 모니터링 설정에 대한
+                    공통 규칙과 환경별 사용자 정의 항목을 나누는 방향을 잡았습니다.
+                </p>
+            </div>
+
+
+            <div class="design-card">
+                <h3>02 · Automation</h3>
+
+                <p>
+                    반복적인 등록 및 설정 작업은
+                    Zabbix API를 활용해 자동화하는 방안을 구상했습니다.
+                </p>
+            </div>
+
+
+            <div class="design-card">
+                <h3>03 · Reliability</h3>
+
+                <p>
+                    자동화 과정에서 오류가 발생하더라도
+                    대상별 실패 이력을 확인하고 재시도할 수 있는 구조를 고려했습니다.
+                </p>
+            </div>
+
+
+            <div class="design-card">
+                <h3>04 · Maintainability</h3>
+
+                <p>
+                    특정 환경에 종속된 일회성 스크립트가 아니라
+                    향후 서버가 증가해도 재사용할 수 있는 구조를 고려했습니다.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         03 ARCHITECTURE
+    ========================= -->
+
+    <section class="section" id="architecture">
+
+        <div class="section-header">
+            <span class="section-number">03</span>
+            <h2 class="section-title">Architecture</h2>
+        </div>
+
+        <p class="section-description">
+            인프라 정보를 입력하면 자동화 로직이 필요한 설정을 판단하고,
+            Zabbix API를 통해 모니터링 환경에 반영하는 대시보드 기능을 구상했습니다. 아래 흐름은 자동화 설계안입니다.
+        </p>
+
+
+        <div class="architecture">
+
+            <div class="architecture-node">
+                Infrastructure Information
+                <small>
+                    Server / IP / OS / Service / Monitoring Policy
+                </small>
+            </div>
+
+            <div class="arrow">↓</div>
+
+            <div class="architecture-node">
+                Automation Layer
+                <small>
+                    Validation / Standardization / Configuration
+                </small>
+            </div>
+
+            <div class="arrow">↓</div>
+
+            <div class="architecture-node">
+                Zabbix API
+                <small>
+                    Host / Interface / Template / Trigger
+                </small>
+            </div>
+
+            <div class="arrow">↓</div>
+
+            <div class="architecture-node">
+                Zabbix Monitoring
+                <small>
+                    Metrics / Events / Alerts / Dashboard
+                </small>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         04 IMPLEMENTATION
+    ========================= -->
+
+    <section class="section" id="implementation">
+
+        <div class="section-header">
+            <span class="section-number">04</span>
+            <h2 class="section-title">Implementation</h2>
+        </div>
+
+        <div class="timeline">
+
+            <div class="timeline-item">
+                <div class="timeline-title">
+                    이기종 인프라 수집 환경 운영
+                </div>
+
+                <div class="timeline-description">
+                    Ubuntu 환경의 Zabbix Server와 PostgreSQL을 운영하면서 Windows·Linux의 Agent 데이터와 네트워크 장비 지표를 중앙에서 확인했습니다.
+                </div>
+            </div>
+
+
+            <div class="timeline-item">
+                <div class="timeline-title">
+                    Windows 사용자 정의 지표
+                </div>
+
+                <div class="timeline-description">
+                    기본 항목으로 확인하기 어려운 지표에는 Agent의 UserParameter를 적용했습니다. PowerShell 실행 결과를 수집값으로 반환하도록 구성했습니다.
+                </div>
+            </div>
+
+
+            <div class="timeline-item">
+                <div class="timeline-title">
+                    Docker 컨테이너 지표 시험
+                </div>
+
+                <div class="timeline-description">
+                    Secubag 환경에 Zabbix Agent 2 커뮤니티 템플릿을 적용해 컨테이너 지표 수집을 확인했습니다.
+                </div>
+            </div>
+
+
+            <div class="timeline-item">
+                <div class="timeline-title">
+                    등록 자동화 설계
+                </div>
+
+                <div class="timeline-description">
+                    운영 대시보드 개발 중 API와 Python으로 Host·Interface·Template을 연계하는 방향을 구상했습니다. 중복 등록과 입력 오류, 고객사별 네트워크 접근 차이를 검토 대상으로 뒀습니다.
+                </div>
+            </div>
+
+
+            <div class="timeline-item">
+                <div class="timeline-title">
+                    신규 서버 전환 검토
+                </div>
+
+                <div class="timeline-description">
+                    기존 수집을 유지한 채 신규 서버와 주요 지표, 경보와 알림을 비교하는 병행 검증 방식을 선택했습니다. 최종 전환 결과는 추가 확인이 필요합니다.
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         05 RESULT
+    ========================= -->
+
+    <section class="section" id="result">
+
+        <div class="section-header">
+            <span class="section-number">05</span>
+            <h2 class="section-title">Result</h2>
+        </div>
+
+        <p class="section-description">
+            자동화의 목적은 단순히 작업 시간을 줄이는 것이 아니었습니다.
+            운영 환경의 일관성을 확보하고,
+            인프라가 증가하더라도 관리 비용이 급격하게 증가하지 않는
+            구조를 만드는 것이 핵심이었습니다.
+        </p>
+
+
+        <div class="result-grid">
+
+            <div class="result-card">
+                <strong>수집 확인</strong>
+                <span>
+                    Windows 사용자 정의 지표 수집
+                </span>
+            </div>
+
+
+            <div class="result-card">
+                <strong>수집 확인</strong>
+                <span>
+                    Docker 컨테이너 지표 수집 시험
+                </span>
+            </div>
+
+
+            <div class="result-card">
+                <strong>기대 효과</strong>
+                <span>
+                    공통 모니터링 기준 적용과 환경별 설정 편차 감소
+                </span>
+            </div>
+
+
+            <div class="result-card">
+                <strong>보류</strong>
+                <span>
+                    등록 자동화 개발 중단. 운영 시간 절감 수치는 측정하지 않음.
+                </span>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         07 SCALABILITY
+    ========================= -->
+
+    <section class="section" id="next">
+
+        <div class="section-header">
+            <span class="section-number">06</span>
+            <h2 class="section-title">Next</h2>
+        </div>
+
+        <div class="next-card">
+
+            <h3>
+                Monitoring Automation → Infrastructure Automation
+            </h3>
+
+            <p class="section-description">
+                우선 기존 서버와 신규 서버의 수집값·트리거·알림을 비교하고 전환 전 복구를 검증합니다. 등록 자동화를 재개한다면 작은 대상군에서 중복 등록과 실패 재처리를 확인한 뒤 아래 방향으로 확장할 수 있습니다.
+            </p>
+
+            <ul class="next-list">
+
+                <li>
+                    CMDB 또는 자산관리 시스템과 연동하여
+                    서버 생성 시 자동으로 모니터링 환경 구성
+                </li>
+
+                <li>
+                    Cloud 환경의 Auto Scaling과 연계하여
+                    인스턴스 생성/삭제에 따른 모니터링 자동 관리
+                </li>
+
+                <li>
+                    Kubernetes 환경에서 Pod / Node / Service 단위의
+                    동적 모니터링 구성
+                </li>
+
+                <li>
+                    장애 이벤트와 자동화 플랫폼을 연계하여
+                    단순 알림을 넘어 1차 장애 대응까지 자동화
+                </li>
+
+                <li>
+                    모니터링 데이터를 기반으로 Capacity Planning 및
+                    Infrastructure Optimization으로 확장
+                </li>
+
             </ul>
-        </nav>
-    </main>
+
+        </div>
+
+    </section>
+
+    <!-- =========================
+         06 LESSON
+    ========================= -->
+
+    <section class="section" id="lesson">
+
+        <div class="section-header">
+            <span class="section-number">07</span>
+            <h2 class="section-title">What I Learned</h2>
+        </div>
+
+        <div class="card">
+
+            <h3>
+                자동화의 핵심은 "작업을 줄이는 것"이 아니라
+                "운영 방식을 표준화하는 것"
+            </h3>
+
+            <p>
+                프로젝트를 진행하면서 단순히 반복 작업을 스크립트로
+                대체하는 것만으로는 장기적인 운영 개선을 만들기 어렵다는 것을
+                경험했습니다.
+
+                <br><br>
+
+                어떤 데이터를 입력으로 받을 것인지,
+                어떤 규칙으로 설정을 적용할 것인지,
+                오류가 발생했을 때 어떻게 복구할 것인지까지 정의해야
+                자동화가 하나의 운영 시스템으로 자리잡을 수 있었습니다.
+
+                <br><br>
+
+                특히 인프라 규모가 커질수록 개별 서버를 관리하는 능력보다
+                <strong>전체 환경을 일관된 방식으로 관리할 수 있는 구조를
+                설계하는 능력</strong>이 중요하다는 것을 배웠습니다.
+            </p>
+
+        </div>
+
+    </section>
+
+
+
+
+
+    <!-- =========================
+         FOOTER
+    ========================= -->
+
+    <aside class="card case-links case-related" aria-label="관련 사례"><a href="secubag.html">Secubag 통합 아키텍처</a> · <a href="graylog.html">Graylog 로그 수집·분석</a></aside>
+
+    <footer>
+        <span>조성지 · Infrastructure Engineer</span>
+        <a href="../index.html#portfolio">Back to Profile →</a>
+    </footer>
+
+</main>
+
+
 </body>
 </html>

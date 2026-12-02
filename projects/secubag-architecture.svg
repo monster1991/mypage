@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="740" viewBox="0 0 1160 740" role="img" aria-labelledby="title desc">
+  <title id="title">Secubag 통합 인프라·보안 목표 아키텍처</title>
+  <desc id="desc">운영자는 Authentik으로 인증한 뒤 권한에 따라 Core, Monitor 또는 계획된 Command에 접근합니다. 관리 대상은 지표와 로그를 Monitor로 보내고 Core를 통해 원격 접속하며, Command는 승인된 작업을 실행하도록 설계합니다.</desc>
+  <defs>
+    <marker id="arrow-auth" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#c3a6ff"/></marker>
+    <marker id="arrow-data" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#7dd3fc"/></marker>
+    <marker id="arrow-work" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#6ee7b7"/></marker>
+  </defs>
+  <style>
+    text { font-family: "Malgun Gothic", "Apple SD Gothic Neo", system-ui, sans-serif; fill: #eff1ff; }
+    .title { font-size: 30px; font-weight: 750; }
+    .heading { font-size: 22px; font-weight: 700; }
+    .body { font-size: 17px; }
+    .muted { fill: #c6cbe0; }
+    .box { fill: #191d32; stroke: #4f5678; stroke-width: 1.5; }
+    .auth { fill: none; stroke: #c3a6ff; stroke-width: 2.5; marker-end: url(#arrow-auth); }
+    .data { fill: none; stroke: #7dd3fc; stroke-width: 2.5; marker-end: url(#arrow-data); }
+    .work { fill: none; stroke: #6ee7b7; stroke-width: 2.5; marker-end: url(#arrow-work); }
+    .planned { stroke-dasharray: 8 6; }
+  </style>
+  <rect width="1160" height="740" rx="22" fill="#101323"/>
+  <text x="40" y="55" class="title">Secubag · 통합 인프라·보안 아키텍처</text>
+  <text x="40" y="84" class="body muted">목표 구성 · 인증, 관측, 운영 작업의 책임 분리</text>
+
+  <rect x="391" y="109" width="378" height="103" rx="13" class="box"/>
+  <text x="580" y="149" text-anchor="middle" class="heading">운영 사용자 → Authentik</text>
+  <text x="580" y="182" text-anchor="middle" class="body muted">SSO · 2차 인증 · 사용자 및 그룹 정책</text>
+  <path d="M580 212V245H208V273" class="auth"/>
+  <path d="M580 212V273" class="auth"/>
+  <path d="M580 212V245H952V273" class="auth planned"/>
+
+  <rect x="40" y="276" width="336" height="209" rx="13" class="box"/>
+  <rect x="412" y="276" width="336" height="209" rx="13" class="box"/>
+  <rect x="784" y="276" width="336" height="209" rx="13" class="box planned"/>
+  <g transform="translate(64 314)">
+    <text class="heading">Secubag-core</text>
+    <text y="32" class="body muted">계정 관리 · 원격 접속</text>
+    <text y="68" class="body">Guacamole · RDP / SSH</text>
+    <text y="100" class="body">Vaultwarden · 시스템 계정 금고</text>
+    <text y="132" class="body muted">Wazuh / OpenVAS · 선택 구성</text>
+  </g>
+  <g transform="translate(436 314)">
+    <text class="heading">Secubag-monitor</text>
+    <text y="32" class="body muted">가용성·성능 지표와 로그 수집</text>
+    <text y="68" class="body">Zabbix · SNMP / Agent</text>
+    <text y="100" class="body">Graylog · Syslog</text>
+    <text y="132" class="body muted">SIEM / SOAR · 향후 통합 계획</text>
+  </g>
+  <g transform="translate(808 314)">
+    <text class="heading">Secubag-command</text>
+    <text y="32" class="body muted">승인된 운영 작업 실행 · 설계안</text>
+    <text y="68" class="body">Ansible · 설정 변경과 점검</text>
+    <text y="100" class="body">Terraform · 프로비저닝</text>
+    <text y="132" class="body muted">실행 결과 검증과 복구 기준</text>
+  </g>
+
+  <path d="M208 486V576" class="work"/>
+  <path d="M580 577V489" class="data"/>
+  <path d="M952 486V576" class="work planned"/>
+  <text x="223" y="535" class="body muted">원격 접속</text>
+  <text x="595" y="535" class="body muted">지표·로그</text>
+  <text x="967" y="535" class="body muted">자동화 작업</text>
+  <rect x="40" y="579" width="1080" height="90" rx="13" class="box"/>
+  <text x="580" y="616" text-anchor="middle" class="heading">관리 대상 인프라</text>
+  <text x="580" y="646" text-anchor="middle" class="body muted">FortiGate · Windows / Linux 서버 · NAS · 클라우드 · 네트워크 장비</text>
+
+  <path d="M42 707h35" stroke="#c3a6ff" stroke-width="3"/><text x="88" y="713" class="body">인증</text>
+  <path d="M202 707h35" stroke="#7dd3fc" stroke-width="3"/><text x="248" y="713" class="body">지표·로그</text>
+  <path d="M400 707h35" stroke="#6ee7b7" stroke-width="3"/><text x="446" y="713" class="body">접속·작업 실행</text>
+  <path d="M640 707h35" stroke="#c6cbe0" stroke-width="3" stroke-dasharray="7 5"/><text x="686" y="713" class="body">계획된 구성 또는 흐름</text>
+</svg>

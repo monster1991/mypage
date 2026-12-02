@@ -5,80 +5,70 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="CentOS 7.8에서 Ubuntu 22.04로 파일 공유 서비스와 인증 정보를 이전했습니다.">
     <title>Samba 파일 서버 마이그레이션 | 조성지</title>
+    <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" rel="stylesheet">
     <link rel="stylesheet" href="portfolio.css">
 </head>
 <body>
-    <header class="site-header">
-        <nav class="wrap" aria-label="프로필">
-            <a href="../index.html">조성지</a>
-            <a href="../index.html#portfolio">← 포트폴리오</a>
-        </nav>
+<nav class="nav" aria-label="프로필"><div class="nav-inner"><a href="../index.html" class="logo">SJ.</a><a href="../index.html#portfolio" class="back">← 프로필 포트폴리오</a></div></nav>
+<main class="container">
+    <header class="hero">
+        <p class="eyebrow">마이그레이션 완료</p>
+        <h1>Samba 파일 서버 마이그레이션</h1>
+        <p class="hero-description">CentOS 7.8에서 Ubuntu 22.04로 파일 공유 서비스와 인증 정보를 이전했습니다.</p>
     </header>
-    <main class="wrap">
-        <header class="hero">
-            <p class="status">마이그레이션 완료</p>
-            <h1>Samba 파일 서버 마이그레이션</h1>
-            <p class="summary">CentOS 7.8에서 Ubuntu 22.04로 파일 공유 서비스와 인증 정보를 이전했습니다.</p>
-            <ul class="tags" aria-label="사용 기술">
-                <li>Samba</li>
-                <li>CentOS</li>
-                <li>Ubuntu</li>
-                <li>Linux</li>
-            </ul>
-        </header>
-        <dl class="case-metrics" aria-label="프로젝트 핵심 사실">
-            <div><dt>기존 파일 서버 환경</dt><dd>CentOS 7.8</dd></div>
-            <div><dt>실제 이전 대상 환경</dt><dd>Ubuntu 22.04</dd></div>
-        </dl>
-        <nav class="case-toc" aria-label="프로젝트 목차">
-            <a href="#context">구축 배경</a>
-            <a href="#architecture">아키텍처</a>
-            <a href="#implementation">구축 과정</a>
-            <a href="#decisions">설계 판단</a>
-            <a href="#outcomes">결과와 기대 효과</a>
-            <a href="#next">남은 작업과 확장</a>
-        </nav>
-        <div class="sections case-sections">
-            <section class="case-section" id="context">
-                <h2>구축 배경</h2>
-                <p>기존 CentOS 기반 파일 공유 서비스를 Ubuntu로 이전하면서 사용자와 애플리케이션이 기대하는 공유 접근과 인증 정보를 함께 보존해야 했습니다.</p>
-            </section>
-            <section class="case-section" id="architecture">
-                <h2>아키텍처</h2>
-                <ol class="case-flow" aria-label="구성 및 처리 흐름">
-                    <li>CentOS 7.8 · Samba</li>
-                    <li>공유 설정 · 인증 데이터 · 사용자 및 그룹 이전</li>
-                    <li>Ubuntu 22.04 · Samba</li>
-                </ol>
-            </section>
-            <section class="case-section" id="implementation">
-                <h2>구축 과정</h2>
-                <p>CentOS 7.8에서 Ubuntu 22.04로 서비스를 이전하면서 Samba 공유 설정, 사용자 인증 데이터, 시스템 사용자와 그룹 정보를 옮겼습니다. 공유 접근에 영향을 주는 설정과 계정 정보를 이전 범위에 포함했습니다.</p>
-                <h3>전환 후 확인 범위</h3>
-                <p>관리자 계정으로 접속이 되는지만 보면 사용자·그룹 매핑 문제를 놓칠 수 있습니다. 대표 사용자로 기존 공유 접근과 권한 차이를 확인하는 기준을 다음 유지보수에도 적용할 수 있습니다.</p>
-            </section>
-            <section class="case-section" id="decisions">
-                <h2>설계 판단</h2>
-                <p>공유 정의와 인증 데이터뿐 아니라 운영체제의 사용자·그룹 식별 관계도 접근에 영향을 줍니다. 이 관계를 함께 옮기는 게 중요한 판단이었고, 세부 데이터 복사와 권한 대조 절차는 현재 기록에 남아 있지 않습니다.</p>
-            </section>
-            <section class="case-section" id="outcomes">
-                <h2>결과와 기대 효과</h2>
-                <p>Ubuntu 22.04로의 전환을 완료한 기록이 있습니다. 사용자 관점에서는 기존 접근 환경의 연속성을 기대했습니다. 전환 중단 시간과 공유별 검증 결과는 확인되지 않았습니다.</p>
-            </section>
-            <section class="case-section" id="next">
-                <h2>남은 작업과 확장</h2>
-                <p>대표 사용자와 그룹으로 읽기·쓰기 권한을 재확인하고, 백업에서 구성과 인증 데이터를 복원할 수 있는지 점검할 수 있습니다. 후속 Ubuntu 업그레이드에도 같은 검증 기준을 적용할 수 있습니다.</p>
-            </section>
+    <nav class="case-toc" aria-label="사례 목차">
+        <a href="#why">Why</a>
+        <a href="#approach">Approach</a>
+        <a href="#architecture">Architecture</a>
+        <a href="#implementation">Implementation</a>
+        <a href="#result">Result</a>
+        <a href="#next">Next</a>
+        <a href="#lesson">What I Learned</a>
+    </nav>
+
+    <section class="section" id="why">
+        <div class="section-header"><span class="section-number" aria-hidden="true">01</span><h2 class="section-title">Why<span class="section-korean"> · 왜 만들었나</span></h2></div>
+        <p class="section-description">기존 서버를 Ubuntu로 이전해야 했고, 사용자가 익숙하게 이용하던 공유와 그룹 기반 접근 조건도 같이 옮겨야 했습니다.</p><div class="card"><h3>파일 공유의 접근 환경을 보존하며 OS를 전환하기</h3><p>기존 CentOS 기반 파일 공유 서비스를 Ubuntu로 이전하면서 사용자와 애플리케이션이 기대하는 공유 접근과 인증 정보를 함께 보존해야 했습니다.</p></div>
+    </section>
+
+    <section class="section" id="approach">
+        <div class="section-header"><span class="section-number" aria-hidden="true">02</span><h2 class="section-title">Approach<span class="section-korean"> · 어떤 운영을 목표로 했나</span></h2></div>
+        <p class="section-description">먼저 재현 가능한 이전 범위를 정하고, 이후 대표 사용자가 동일한 공유와 권한을 사용할 수 있도록 전환하려 했습니다.</p><div class="design-grid"><div class="design-card"><h3>운영 목표</h3><p>파일 공유의 접근 환경을 보존하며 OS를 전환하기</p></div><div class="design-card"><h3>설계에서 고려한 점</h3><p>공유 정의와 인증 데이터뿐 아니라 운영체제의 사용자·그룹 식별 관계도 접근에 영향을 줍니다. 이 관계를 함께 옮기는 게 중요한 판단이었고, 세부 데이터 복사와 권한 대조 절차는 현재 기록에 남아 있지 않습니다.</p></div></div>
+    </section>
+
+    <section class="section" id="architecture">
+        <div class="section-header"><span class="section-number" aria-hidden="true">03</span><h2 class="section-title">Architecture<span class="section-korean"> · 어떻게 설계했나</span></h2></div>
+        <p class="section-description">공유 설정, 사용자 인증 데이터, 시스템의 사용자·그룹 정보를 묶어서 이전합니다. 후속 변경에서는 대표 사용자의 읽기·쓰기와 백업 복원까지 검증하는 기준을 둡니다.</p><div class="architecture" aria-label="구성 흐름">
+            <div class="architecture-node">CentOS 7.8 · Samba</div>
+            <div class="arrow" aria-hidden="true">↓</div>
+            <div class="architecture-node">공유 설정 · 인증 데이터 · 사용자 및 그룹 이전</div>
+            <div class="arrow" aria-hidden="true">↓</div>
+            <div class="architecture-node">Ubuntu 22.04 · Samba</div>
         </div>
-        <nav class="related" aria-labelledby="related-title">
-            <h2 id="related-title">다른 프로젝트</h2>
-            <ul>
-                <li><a href="secubag.html">Secubag 통합 인프라·보안 플랫폼</a></li>
-                <li><a href="zabbix.html">Zabbix 통합 모니터링</a></li>
-                <li><a href="wazuh.html">Wazuh·OpenVAS 보안 점검</a></li>
-                <li><a href="fortigate.html">FortiGate 방화벽 운영</a></li>
-            </ul>
-        </nav>
-    </main>
+    </section>
+
+    <section class="section" id="implementation">
+        <div class="section-header"><span class="section-number" aria-hidden="true">04</span><h2 class="section-title">Implementation<span class="section-korean"> · 무엇을 했나</span></h2></div>
+        <div class="timeline"><div class="timeline-item"><h3 class="timeline-title">수행한 작업</h3><p class="timeline-description">CentOS 7.8에서 Ubuntu 22.04로 서비스를 이전하면서 Samba 공유 설정, 사용자 인증 데이터, 시스템 사용자와 그룹 정보를 옮겼습니다. 공유 접근에 영향을 주는 설정과 계정 정보를 이전 범위에 포함했습니다.</p></div><div class="timeline-item"><h3>전환 후 확인 범위</h3>
+                <p>관리자 계정으로 접속이 되는지만 보면 사용자·그룹 매핑 문제를 놓칠 수 있습니다. 대표 사용자로 기존 공유 접근과 권한 차이를 확인하는 기준을 다음 유지보수에도 적용할 수 있습니다.</p></div></div>
+    </section>
+
+    <section class="section" id="result">
+        <div class="section-header"><span class="section-number" aria-hidden="true">05</span><h2 class="section-title">Result<span class="section-korean"> · 어떤 결과를 얻었나</span></h2></div>
+        <div class="result-grid"><div class="result-card"><strong>마이그레이션 완료</strong><span>CentOS 7.8에서 Ubuntu 22.04로 파일 공유 서비스와 인증 정보를 이전했습니다.</span></div><div class="result-card"><h3>확인한 범위와 기대 효과</h3><p>Ubuntu 22.04로의 전환을 완료한 기록이 있습니다. 사용자 관점에서는 기존 접근 환경의 연속성을 기대했습니다. 전환 중단 시간과 공유별 검증 결과는 확인되지 않았습니다.</p></div></div>
+    </section>
+
+    <section class="section" id="next">
+        <div class="section-header"><span class="section-number" aria-hidden="true">06</span><h2 class="section-title">Next<span class="section-korean"> · 앞으로 무엇을 할까</span></h2></div>
+        <div class="next-card"><h3>후속 검증과 확장</h3><p>대표 사용자와 그룹으로 읽기·쓰기 권한을 재확인하고, 백업에서 구성과 인증 데이터를 복원할 수 있는지 점검할 수 있습니다. 후속 Ubuntu 업그레이드에도 같은 검증 기준을 적용할 수 있습니다.</p></div>
+    </section>
+
+    <section class="section" id="lesson">
+        <div class="section-header"><span class="section-number" aria-hidden="true">07</span><h2 class="section-title">What I Learned<span class="section-korean"> · 작업 후 느낀 점</span></h2></div>
+        <div class="card"><h3>운영 관점에서 남은 생각</h3><p>공유 정의가 같아도 사용자·그룹 매핑이 달라지면 사용자 경험이 달라질 수 있다는 점이 가장 중요했습니다.</p></div>
+    </section>
+    <aside class="card case-links case-related" aria-label="관련 사례"><a href="secubag.html">← Secubag 통합 아키텍처</a></aside>
+    <footer><span>조성지 · Infrastructure Engineer</span><a href="../index.html#portfolio">프로필로 →</a></footer>
+</main>
 </body>
 </html>

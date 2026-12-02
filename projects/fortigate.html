@@ -5,80 +5,70 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="다수 고객사의 방화벽 정책, 장비 교체, 펌웨어와 VPN을 관리했습니다.">
     <title>FortiGate 방화벽 운영 | 조성지</title>
+    <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" rel="stylesheet">
     <link rel="stylesheet" href="portfolio.css">
 </head>
 <body>
-    <header class="site-header">
-        <nav class="wrap" aria-label="프로필">
-            <a href="../index.html">조성지</a>
-            <a href="../index.html#portfolio">← 포트폴리오</a>
-        </nav>
+<nav class="nav" aria-label="프로필"><div class="nav-inner"><a href="../index.html" class="logo">SJ.</a><a href="../index.html#portfolio" class="back">← 프로필 포트폴리오</a></div></nav>
+<main class="container">
+    <header class="hero">
+        <p class="eyebrow">운영 및 교체 이력</p>
+        <h1>FortiGate 방화벽 운영</h1>
+        <p class="hero-description">다수 고객사의 방화벽 정책, 장비 교체, 펌웨어와 VPN을 관리했습니다.</p>
     </header>
-    <main class="wrap">
-        <header class="hero">
-            <p class="status">운영 및 교체 이력</p>
-            <h1>FortiGate 방화벽 운영</h1>
-            <p class="summary">다수 고객사의 방화벽 정책, 장비 교체, 펌웨어와 VPN을 관리했습니다.</p>
-            <ul class="tags" aria-label="사용 기술">
-                <li>FortiGate</li>
-                <li>IPsec VPN</li>
-                <li>방화벽 정책</li>
-                <li>클라우드 보안그룹</li>
-            </ul>
-        </header>
-        <dl class="case-metrics" aria-label="프로젝트 핵심 사실">
-            <div><dt>과거 운영 관리 규모</dt><dd>약 300대</dd></div>
-            <div><dt>장비 교체 프로젝트 규모</dt><dd>약 70식</dd></div>
-        </dl>
-        <nav class="case-toc" aria-label="프로젝트 목차">
-            <a href="#context">구축 배경</a>
-            <a href="#architecture">아키텍처</a>
-            <a href="#implementation">구축 과정</a>
-            <a href="#decisions">설계 판단</a>
-            <a href="#outcomes">결과와 기대 효과</a>
-            <a href="#next">남은 작업과 확장</a>
-        </nav>
-        <div class="sections case-sections">
-            <section class="case-section" id="context">
-                <h2>구축 배경</h2>
-                <p>고객사마다 회선, VPN과 서비스 간 연결이 달랐으며 장비 교체나 보안 정책 수정이 정상 트래픽에 영향을 줄 수 있었습니다. 지점별 상황을 반영하면서 운영 변경 범위를 관리해야 했습니다.</p>
-            </section>
-            <section class="case-section" id="architecture">
-                <h2>아키텍처</h2>
-                <ol class="case-flow" aria-label="구성 및 처리 흐름">
-                    <li>현행 네트워크와 정책 확인</li>
-                    <li>방화벽 교체 · 정책·펌웨어 관리</li>
-                    <li>서비스 연결 및 변경 결과 확인</li>
-                </ol>
-            </section>
-            <section class="case-section" id="implementation">
-                <h2>구축 과정</h2>
-                <p>일상 운영에서 방화벽 정책, 접근 제어, IPsec VPN과 펌웨어를 관리했습니다. 장비 교체 프로젝트를 수행했고, 별도 정책 점검에서는 방화벽과 클라우드 금융존·보안그룹을 함께 점검하고 조치했습니다.</p>
-                <h3>성능 검증 사례</h3>
-                <p>한 IPsec 연결에서 iperf는 약 500 Mbit/s, SMB 파일 전송은 약 20 MB/s로 기록됐습니다. 서로 다른 방식으로 측정한 값이라 대역폭 진단과 사용자 체감 확인에 각각 활용했으며, 편차 원인은 추가 확인 항목으로 남았습니다.</p>
-            </section>
-            <section class="case-section" id="decisions">
-                <h2>설계 판단</h2>
-                <p>펌웨어는 장비별 업그레이드 경로와 운영 영향을 확인하는 방식으로 접근했습니다. VPN 성능은 네트워크 시험과 실제 파일 전송이 측정하는 구간과 조건이 달라 별도 지표로 해석했습니다.</p>
-            </section>
-            <section class="case-section" id="outcomes">
-                <h2>결과와 기대 효과</h2>
-                <p>과거 약 300대 관리 이력이 있으며 2024년 11월부터 2025년 2월까지 약 70식 교체 프로젝트를 수행했습니다. 2025년 9~10월에는 방화벽과 클라우드 정책을 함께 점검했습니다. 교체의 중단 시간과 정책 조치 건수는 확인되지 않았습니다.</p>
-            </section>
-            <section class="case-section" id="next">
-                <h2>남은 작업과 확장</h2>
-                <p>향후 장비별 사전·사후 확인 항목과 VPN 성능 측정 조건을 표준화할 수 있습니다. 변경 이력과 Graylog의 관리자 로그를 연계하면 정책 점검 및 변경 추적 범위를 넓힐 수 있습니다.</p>
-            </section>
+    <nav class="case-toc" aria-label="사례 목차">
+        <a href="#why">Why</a>
+        <a href="#approach">Approach</a>
+        <a href="#architecture">Architecture</a>
+        <a href="#implementation">Implementation</a>
+        <a href="#result">Result</a>
+        <a href="#next">Next</a>
+        <a href="#lesson">What I Learned</a>
+    </nav>
+
+    <section class="section" id="why">
+        <div class="section-header"><span class="section-number" aria-hidden="true">01</span><h2 class="section-title">Why<span class="section-korean"> · 왜 만들었나</span></h2></div>
+        <p class="section-description">다수의 방화벽을 관리하면서 현장별 회선·라우팅·VPN 구성이 서로 달라, 같은 조치도 서비스에 다른 영향을 줄 수 있었습니다.</p><div class="card"><h3>교체와 정책 변경의 서비스 영향을 관리하기</h3><p>고객사마다 회선, VPN과 서비스 간 연결이 달랐으며 장비 교체나 보안 정책 수정이 정상 트래픽에 영향을 줄 수 있었습니다. 지점별 상황을 반영하면서 운영 변경 범위를 관리해야 했습니다.</p></div>
+    </section>
+
+    <section class="section" id="approach">
+        <div class="section-header"><span class="section-number" aria-hidden="true">02</span><h2 class="section-title">Approach<span class="section-korean"> · 어떤 운영을 목표로 했나</span></h2></div>
+        <p class="section-description">장비 교체, 펌웨어 관리, 보안 정책 점검을 각각 목적에 맞게 진행하면서 중요한 사용자 연결을 확인하는 기준을 마련하려 했습니다.</p><div class="design-grid"><div class="design-card"><h3>운영 목표</h3><p>교체와 정책 변경의 서비스 영향을 관리하기</p></div><div class="design-card"><h3>설계에서 고려한 점</h3><p>펌웨어는 장비별 업그레이드 경로와 운영 영향을 확인하는 방식으로 접근했습니다. VPN 성능은 네트워크 시험과 실제 파일 전송이 측정하는 구간과 조건이 달라 별도 지표로 해석했습니다.</p></div></div>
+    </section>
+
+    <section class="section" id="architecture">
+        <div class="section-header"><span class="section-number" aria-hidden="true">03</span><h2 class="section-title">Architecture<span class="section-korean"> · 어떻게 설계했나</span></h2></div>
+        <p class="section-description">장비별 현행 정책과 연결 조건을 확인하고, 펌웨어는 업그레이드 경로와 운영 영향을 검토합니다. VPN은 네트워크 성능과 실제 업무 전송을 별도 조건에서 확인합니다.</p><div class="architecture" aria-label="구성 흐름">
+            <div class="architecture-node">현행 네트워크와 정책 확인</div>
+            <div class="arrow" aria-hidden="true">↓</div>
+            <div class="architecture-node">방화벽 교체 · 정책·펌웨어 관리</div>
+            <div class="arrow" aria-hidden="true">↓</div>
+            <div class="architecture-node">서비스 연결 및 변경 결과 확인</div>
         </div>
-        <nav class="related" aria-labelledby="related-title">
-            <h2 id="related-title">다른 프로젝트</h2>
-            <ul>
-                <li><a href="secubag.html">Secubag 통합 인프라·보안 플랫폼</a></li>
-                <li><a href="zabbix.html">Zabbix 통합 모니터링</a></li>
-                <li><a href="wazuh.html">Wazuh·OpenVAS 보안 점검</a></li>
-                <li><a href="samba.html">Samba 파일 서버 마이그레이션</a></li>
-            </ul>
-        </nav>
-    </main>
+    </section>
+
+    <section class="section" id="implementation">
+        <div class="section-header"><span class="section-number" aria-hidden="true">04</span><h2 class="section-title">Implementation<span class="section-korean"> · 무엇을 했나</span></h2></div>
+        <div class="timeline"><div class="timeline-item"><h3 class="timeline-title">수행한 작업</h3><p class="timeline-description">일상 운영에서 방화벽 정책, 접근 제어, IPsec VPN과 펌웨어를 관리했습니다. 장비 교체 프로젝트를 수행했고, 별도 정책 점검에서는 방화벽과 클라우드 금융존·보안그룹을 함께 점검하고 조치했습니다.</p></div><div class="timeline-item"><h3>성능 검증 사례</h3>
+                <p>한 IPsec 연결에서 iperf는 약 500 Mbit/s, SMB 파일 전송은 약 20 MB/s로 기록됐습니다. 서로 다른 방식으로 측정한 값이라 대역폭 진단과 사용자 체감 확인에 각각 활용했으며, 편차 원인은 추가 확인 항목으로 남았습니다.</p></div></div>
+    </section>
+
+    <section class="section" id="result">
+        <div class="section-header"><span class="section-number" aria-hidden="true">05</span><h2 class="section-title">Result<span class="section-korean"> · 어떤 결과를 얻었나</span></h2></div>
+        <div class="result-grid"><div class="result-card"><strong>운영 및 교체 이력</strong><span>다수 고객사의 방화벽 정책, 장비 교체, 펌웨어와 VPN을 관리했습니다.</span></div><div class="result-card"><h3>확인한 범위와 기대 효과</h3><p>과거 약 300대 관리 이력이 있으며 2024년 11월부터 2025년 2월까지 약 70식 교체 프로젝트를 수행했습니다. 2025년 9~10월에는 방화벽과 클라우드 정책을 함께 점검했습니다. 교체의 중단 시간과 정책 조치 건수는 확인되지 않았습니다.</p></div></div>
+    </section>
+
+    <section class="section" id="next">
+        <div class="section-header"><span class="section-number" aria-hidden="true">06</span><h2 class="section-title">Next<span class="section-korean"> · 앞으로 무엇을 할까</span></h2></div>
+        <div class="next-card"><h3>후속 검증과 확장</h3><p>향후 장비별 사전·사후 확인 항목과 VPN 성능 측정 조건을 표준화할 수 있습니다. 변경 이력과 Graylog의 관리자 로그를 연계하면 정책 점검 및 변경 추적 범위를 넓힐 수 있습니다.</p></div>
+    </section>
+
+    <section class="section" id="lesson">
+        <div class="section-header"><span class="section-number" aria-hidden="true">07</span><h2 class="section-title">What I Learned<span class="section-korean"> · 작업 후 느낀 점</span></h2></div>
+        <div class="card"><h3>운영 관점에서 남은 생각</h3><p>네트워크 측정값과 사용자가 느끼는 성능을 함께 보아야 어떤 구간을 더 확인할지 판단하기 쉽다는 점을 배웠습니다.</p></div>
+    </section>
+    <aside class="card case-links case-related" aria-label="관련 사례"><a href="secubag.html">← Secubag 통합 아키텍처</a></aside>
+    <footer><span>조성지 · Infrastructure Engineer</span><a href="../index.html#portfolio">프로필로 →</a></footer>
+</main>
 </body>
 </html>

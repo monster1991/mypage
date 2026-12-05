@@ -38,8 +38,8 @@
 
     <section class="section" id="architecture">
         <div class="section-header"><span class="section-number" aria-hidden="true">03</span><h2 class="section-title">Architecture<span class="section-korean"> · 어떻게 설계했나</span></h2></div>
-        <p class="section-description">Vaultwarden을 기준으로 Core를 구성하고, 모니터링과 로그 수집은 Monitor로 분리합니다. Command는 검증과 복구 기준을 정한 작업부터 도입하는 구조입니다.</p><figure class="case-figure">
-            <a href="secubag-architecture.svg"><img src="secubag-architecture.svg" width="1160" height="740" alt="Secubag 목표 아키텍처. Authentik이 사용자 인증을 맡고 Core는 원격 접속·계정 관리, Monitor는 지표·로그 수집, Command는 계획된 자동화를 담당합니다."></a>
+        <p class="section-description">Core는 Authentik을 통한 인증과 원격 접속, 계정 금고를 담당합니다. Monitor는 지표와 로그를 수집하고, Wazuh를 별도 Docker 스택으로 운영하는 것을 목표로 합니다. Command는 검증과 복구 기준을 정한 작업부터 도입하는 구조입니다.</p><figure class="case-figure">
+            <a href="secubag-architecture.svg"><img src="secubag-architecture.svg" width="1280" height="720" alt="Secubag 목표 아키텍처. Authentik은 Core의 Docker 컨테이너이며, Monitor에는 로그 릴레이와 Wazuh Docker 스택을 계획합니다. Command는 운영 자동화 설계안입니다."></a>
             <figcaption>Secubag 목표 아키텍처 · <a href="secubag-architecture.svg">그림 크게 보기</a></figcaption>
         </figure>
         <div class="case-links"><div class="architecture-entry">
@@ -53,7 +53,7 @@
                         <ul>
                             <li><a href="guacamole.html">Apache Guacamole</a> · RDP·SSH 접속</li>
                             <li><a href="vaultwarden.html">Vaultwarden</a> · 시스템 계정 금고</li>
-                            <li><a href="wazuh.html">Wazuh</a> · 보안 이벤트 수집 <small>선택</small></li>
+                            <li><a href="authentik.html">Authentik</a> · 중앙 인증·MFA <small>Docker</small></li>
                             <li><a href="openvas.html">OpenVAS</a> · 취약점 점검 <small>선택</small></li>
                         </ul>
                     </div>
@@ -62,8 +62,9 @@
                         <p>상태 감시와 로그 분석</p>
                         <ul>
                             <li><a href="zabbix.html">Zabbix</a> · 가용성·성능 감시</li>
-                            <li><a href="graylog.html">Graylog</a> · Syslog 수집·분석</li>
-                            <li>SIEM · 이벤트 상관 분석 <small>계획</small></li>
+                            <li><a href="graylog.html">Graylog</a> · 기존 로그 수집·검색 <small>이관 검토</small></li>
+                            <li>호스트 Syslog 릴레이 <small>계획</small></li>
+                            <li><a href="wazuh.html">Wazuh</a> · 보안 이벤트 분석 <small>Docker 배치 계획</small></li>
                             <li>SOAR · 대응 절차 자동화 <small>계획</small></li>
                         </ul>
                     </div>
@@ -83,7 +84,7 @@
         <div class="card"><h3>데이터와 작업의 흐름</h3><ul class="flow-list">
                     <li><strong>인증·접속</strong> · 운영 사용자 → Authentik → 권한이 있는 운영 도구. Guacamole을 통해 원격 접속 대상에 연결하는 설계입니다.</li>
                     <li><strong>모니터링</strong> · 관리 대상 → SNMP·Agent → Zabbix. 상태와 성능 지표를 수집합니다.</li>
-                    <li><strong>로그</strong> · 방화벽 등 로그 발생 장비 → Syslog → Graylog. 수집한 이벤트의 통합 분석과 대응에 SIEM·SOAR를 연계할 계획입니다.</li>
+                    <li><strong>로그</strong> · 방화벽과 NAS의 Syslog를 Monitor 호스트에서 받아 중앙 로그 검색과 Wazuh 탐지 경로로 분기하는 설계입니다. Windows·Linux 보안 이벤트는 Wazuh 에이전트로 수집할 계획입니다. 신규 로그 검색 제품은 비교 검토 중입니다.</li>
                     <li><strong>자동화</strong> · 운영 영역에서 요청한 작업을 Secubag-command가 받아 관리 대상에 실행하는 구상입니다.</li>
                 </ul></div>
     </section>

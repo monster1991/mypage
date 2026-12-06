@@ -53,7 +53,7 @@
                         <ul>
                             <li><a href="guacamole.html">Apache Guacamole</a> · RDP·SSH 접속</li>
                             <li><a href="vaultwarden.html">Vaultwarden</a> · 시스템 계정 금고</li>
-                            <li><a href="wazuh.html">Wazuh</a> · 보안 이벤트 수집 <small>선택</small></li>
+                            <li><a href="authentik.html">Authentik</a> · 중앙 인증 및 MFA</li>
                             <li><a href="openvas.html">OpenVAS</a> · 취약점 점검 <small>선택</small></li>
                         </ul>
                     </div>
@@ -62,8 +62,9 @@
                         <p>상태 감시와 로그 분석</p>
                         <ul>
                             <li><a href="zabbix.html">Zabbix</a> · 가용성·성능 감시</li>
-                            <li><a href="graylog.html">Graylog</a> · Syslog 수집·분석</li>
-                            <li>SIEM · 이벤트 상관 분석 <small>계획</small></li>
+                            <li>Vector → VictoriaLogs → Grafana · 로그 수집·저장·조회 <small>파일럿</small></li>
+                            <li><a href="graylog.html">Graylog</a> · 기존 로그 및 이관 원본</li>
+                            <li><a href="wazuh.html">Wazuh</a> · 보안 이벤트 분석 <small>계획</small></li>
                             <li>SOAR · 대응 절차 자동화 <small>계획</small></li>
                         </ul>
                     </div>
@@ -82,8 +83,8 @@
                 </div></div>
         <div class="card"><h3>데이터와 작업의 흐름</h3><ul class="flow-list">
                     <li><strong>인증·접속</strong> · 운영 사용자 → Authentik → 권한이 있는 운영 도구. Guacamole을 통해 원격 접속 대상에 연결하는 설계입니다.</li>
-                    <li><strong>모니터링</strong> · 관리 대상 → SNMP·Agent → Zabbix. 상태와 성능 지표를 수집합니다.</li>
-                    <li><strong>로그</strong> · 방화벽 등 로그 발생 장비 → Syslog → Graylog. 수집한 이벤트의 통합 분석과 대응에 SIEM·SOAR를 연계할 계획입니다.</li>
+                    <li><strong>모니터링</strong> · 관리 대상 → SNMP·Agent → Zabbix. Grafana 지표 통합은 후속 단계입니다.</li>
+                    <li><strong>로그</strong> · 대표 방화벽·NAS → Vector → VictoriaLogs → Grafana에서 조회를 확인했습니다. Authentik·Guacamole·Vaultwarden 로그의 수집 확대, Vector의 선별 전달과 서버·기타 장비의 Wazuh 이벤트 수집을 계획했습니다.</li>
                     <li><strong>자동화</strong> · 운영 영역에서 요청한 작업을 Secubag-command가 받아 관리 대상에 실행하는 구상입니다.</li>
                 </ul></div>
     </section>
@@ -96,12 +97,12 @@
 
     <section class="section" id="result">
         <div class="section-header"><span class="section-number" aria-hidden="true">05</span><h2 class="section-title">Result<span class="section-korean"> · 어떤 결과를 얻었나</span></h2></div>
-        <div class="result-grid"><div class="result-card"><strong>목표 아키텍처 · 단계별 구축</strong><span>중앙 인증과 접근 제어, 모니터링과 로그 수집, 운영 자동화를 하나의 구조로 설계한 인프라·보안 플랫폼입니다.</span></div><div class="result-card"><h3>확인한 범위와 기대 효과</h3><p>초기 인증 환경과 게이트웨이 구성 작업을 진행했고 컨테이너 지표 수집을 확인했습니다. 목표는 운영 진입점을 단순화하고 장애·보안 이벤트의 탐색 범위를 줄이는 것입니다. 전체 통합 운영의 가용성이나 대응 시간 개선을 보여 주는 측정치는 확보되지 않았습니다.</p></div></div>
+        <div class="result-grid"><div class="result-card"><strong>목표 아키텍처 · 단계별 구축</strong><span>중앙 인증과 접근 제어, 모니터링과 로그 수집, 운영 자동화를 하나의 구조로 설계한 인프라·보안 플랫폼입니다.</span></div><div class="result-card"><h3>확인한 범위와 기대 효과</h3><p>초기 인증 환경과 게이트웨이를 구성하고 컨테이너 지표 수집을 확인했습니다. 대표 FortiGate·Synology 로그를 Grafana에서 조회했고, 별도 시험에서 Graylog CSV 표본 973건을 VictoriaLogs에서 조회했습니다. 목표는 운영 진입점을 단순화하고 장애·보안 이벤트의 탐색 범위를 줄이는 것입니다. 전체 통합 운영의 가용성이나 대응 시간 개선을 보여 주는 측정치는 확보되지 않았습니다.</p></div></div>
     </section>
 
     <section class="section" id="next">
         <div class="section-header"><span class="section-number" aria-hidden="true">06</span><h2 class="section-title">Next<span class="section-korean"> · 앞으로 무엇을 할까</span></h2></div>
-        <div class="next-card"><h3>후속 검증과 확장</h3><p>먼저 대표 사용자와 비상 관리자로 SSO, 서비스 권한, 세션 회수 및 복구를 검증합니다. 이후 지표·로그 소스를 확대하고 수집 누락과 보존을 확인한 뒤 SIEM·SOAR를 연계할 수 있습니다. 업무 자동화는 승인, 검증, 복구를 갖춘 제한된 작업부터 확장하는 구조입니다.</p></div>
+        <div class="next-card"><h3>후속 검증과 확장</h3><p>먼저 대표 사용자와 비상 관리자로 SSO, 서비스 권한, 세션 회수 및 복구를 검증합니다. 대표 장비의 7일 실측으로 장기 저장량을 산정하고, Graylog 표본의 시간과 감사 필드를 대조합니다. 고객별 조회 권한과 Wazuh 탐지는 후속 검증 항목입니다. 업무 자동화는 승인, 검증, 복구를 갖춘 제한된 작업부터 확장하는 구조입니다.</p></div>
     </section>
 
     <section class="section" id="lesson">

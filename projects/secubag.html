@@ -38,8 +38,8 @@
 
     <section class="section" id="architecture">
         <div class="section-header"><span class="section-number" aria-hidden="true">03</span><h2 class="section-title">Architecture<span class="section-korean"> · 어떻게 설계했나</span></h2></div>
-        <p class="section-description">Vaultwarden을 기준으로 Core를 구성하고, 모니터링과 로그 수집은 Monitor로 분리합니다. Command는 검증과 복구 기준을 정한 작업부터 도입하는 구조입니다.</p><figure class="case-figure">
-            <a href="secubag-architecture.svg"><img src="secubag-architecture.svg" width="1160" height="740" alt="Secubag 목표 아키텍처. Authentik이 사용자 인증을 맡고 Core는 원격 접속·계정 관리, Monitor는 지표·로그 수집, Command는 계획된 자동화를 담당합니다."></a>
+        <p class="section-description">Core는 Authentik을 통한 인증과 원격 접속, 계정 금고를 담당합니다. Monitor는 지표와 로그를 수집하고, Wazuh를 별도 Docker 스택으로 운영하는 것을 목표로 합니다. Command는 검증과 복구 기준을 정한 작업부터 도입하는 구조입니다.</p><figure class="case-figure">
+            <a href="secubag-architecture.svg"><img src="secubag-architecture.svg" width="1280" height="720" alt="Secubag 목표 아키텍처. Authentik은 Core의 Docker 컨테이너이며, Monitor에는 로그 릴레이와 Wazuh Docker 스택을 계획합니다. Command는 운영 자동화 설계안입니다."></a>
             <figcaption>Secubag 목표 아키텍처 · <a href="secubag-architecture.svg">그림 크게 보기</a></figcaption>
         </figure>
         <div class="case-links"><div class="architecture-entry">
